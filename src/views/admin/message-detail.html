@@ -1,0 +1,63 @@
+<!-- 留言详情 -->
+<div class="card">
+  <div class="card__head">
+    <h2 class="card__title">{{msg.subject}}</h2>
+    <span class="badge badge--ok">已读</span>
+  </div>
+
+  <div class="card__body">
+    <div class="msg-meta">
+      <div class="msg-meta__item">
+        <span class="msg-meta__label">称呼</span>
+        <div class="msg-meta__value">{{msg.name}}</div>
+      </div>
+      <div class="msg-meta__item">
+        <span class="msg-meta__label">联系电话</span>
+        <div class="msg-meta__value"><a href="tel:{{msg.phone}}">{{msg.phone}}</a></div>
+      </div>
+      <div class="msg-meta__item">
+        <span class="msg-meta__label">邮箱</span>
+        <div class="msg-meta__value">{{#if msg.email}}{{msg.email}}{{else}}—{{/if}}</div>
+      </div>
+      <div class="msg-meta__item">
+        <span class="msg-meta__label">公司 / 单位</span>
+        <div class="msg-meta__value">{{#if msg.company}}{{msg.company}}{{else}}—{{/if}}</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:13px;color:var(--adm-text-3);margin-bottom:10px;letter-spacing:.06em">留言内容</h3>
+    <div class="msg-content">{{msg.content}}</div>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--adm-line);display:flex;gap:26px;flex-wrap:wrap;font-size:12.5px;color:var(--adm-text-3)">
+      <span>提交时间：{{msg.created_at}}</span>
+      <span>来源 IP：{{msg.ip}}</span>
+      <span style="max-width:520px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">UA：{{msg.ua}}</span>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card__head">
+    <h2 class="card__title">快速回复</h2>
+  </div>
+  <div class="card__body">
+    <div class="adm-alert adm-alert--info" style="margin-bottom:16px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.1"/></svg>
+      系统不内置邮件发送功能。请通过电话或邮箱直接联系对方，或在部署时接入企业邮箱 / 短信服务。
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      {{#if msg.phone}}
+      <a class="btn-adm btn-adm--primary" href="tel:{{msg.phone}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+        拨打电话
+      </a>
+      {{/if}}
+      {{#if msg.email}}
+      <a class="btn-adm" href="mailto:{{msg.email}}?subject=回复您的留言">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+        发送邮件
+      </a>
+      {{/if}}
+    </div>
+  </div>
+</div>

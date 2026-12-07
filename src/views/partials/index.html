@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{pageDesc}}">
+  <meta name="keywords" content="{{pageKeywords}}">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{pageDesc}}">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#c8161d">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <link rel="stylesheet" href="/css/{{pageCss}}.css">
+  <link rel="canonical" href="{{canonical}}">
+  {{{headExtra}}}
+</head>
+<body class="page-{{pageKey}}{{bodyClass}}" data-page="{{pageKey}}">
+
+<!-- ========== 顶部信息条 ========== -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__slogan">{{settings.site_kicker}}</div>
+    <div class="topbar__links">
+      <a href="tel:{{settings.phone}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+        {{settings.phone}}
+      </a>
+      <a href="/contact.html#messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+        {{settings.email}}
+      </a>
+      <span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        {{settings.address}}
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- ========== 主头部 ========== -->
+<header class="site-header {{headerClass}}" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="{{settings.site_name}} 首页">
+      <img class="brand__mark" src="/assets/svg/logo.svg" alt="{{settings.site_short}}" width="46" height="46">
+      <span class="brand__text">
+        <span class="brand__name">{{settings.site_short}}</span>
+        <span class="brand__en">{{settings.site_en}}</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      {{#each nav}}
+      <div class="nav__item {{isActiveClass}}">
+        <a class="nav__link" href="{{href}}" {{ariaCurrent}}>
+          {{label}}
+          {{#if children}}
+          <svg class="nav__chevron" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+          {{/if}}
+        </a>
+        {{#if children}}
+        <div class="nav__dropdown">
+          {{#each children}}
+          <a href="{{href}}">{{label}}</a>
+          {{/each}}
+        </div>
+        {{/if}}
+      </div>
+      {{/each}}
+    </nav>
+
+    <div class="header-actions">
+      <a class="header-phone" href="tel:{{settings.phone}}">
+        <span class="header-phone__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+        </span>
+        <span>
+          <span class="header-phone__label">全国服务热线</span>
+          <span class="header-phone__num">{{settings.phone}}</span>
+        </span>
+      </a>
+      <a class="btn btn--primary btn--sm" href="/contact.html#messages" style="display:none" data-desktop-cta>合作咨询</a>
+      <button class="burger" id="burger" aria-label="打开菜单" aria-expanded="false" aria-controls="drawer">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ========== 移动端抽屉 ========== -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  {{#each nav}}
+  <div class="drawer__group">
+    {{#if children}}
+    <button class="drawer__top" data-drawer-toggle aria-expanded="false">
+      {{label}}
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4.5L6 8l3.5-3.5"/></svg>
+    </button>
+    <div class="drawer__sub"><div>
+      <a href="{{href}}">{{label}} · 总览</a>
+      {{#each children}}
+      <a href="{{href}}">{{label}}</a>
+      {{/each}}
+    </div></div>
+    {{else}}
+    <a class="drawer__top" href="{{href}}">{{label}}</a>
+    {{/if}}
+  </div>
+  {{/each}}
+
+  <div class="drawer__contact">
+    <div class="drawer__contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+      <a href="tel:{{settings.phone}}">{{settings.phone}}</a>
+    </div>
+    <div class="drawer__contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+      <a href="mailto:{{settings.email}}">{{settings.email}}</a>
+    </div>
+    <div class="drawer__contact-row">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <span>{{settings.address}}</span>
+    </div>
+    <a class="btn btn--primary" href="/contact.html#messages" style="width:100%;margin-top:6px">合作留言</a>
+  </div>
+</aside>
+
+<main id="main">
+{{CONTENT}}
+</main>
+
+<!-- ========== 侧边工具 ========== -->
+<div class="side-tools">
+  <a class="side-tool" href="tel:{{settings.phone}}" aria-label="电话咨询">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+    <span class="side-tool__tip">{{settings.phone}}</span>
+  </a>
+  <a class="side-tool" href="/contact.html#messages" aria-label="在线留言">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14.5h4"/></svg>
+    <span class="side-tool__tip">在线留言</span>
+  </a>
+  <div class="side-tool side-tool--qr" tabindex="0" aria-label="关注公众号">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M20 20h.01M14 20h.01"/></svg>
+    <div class="side-tool__qr">
+      <img src="/assets/svg/qr-1.svg" alt="公众号二维码" width="132" height="132">
+      <p>扫码关注公众号</p>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M5.5 12.5L12 6l6.5 6.5"/></svg>
+</button>
+
+<!-- ========== 页脚 ========== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-brand__logo">
+          <img src="/assets/svg/logo.svg" alt="" width="44" height="44">
+          <span class="footer-brand__name">{{settings.site_short}}</span>
+        </div>
+        <p class="footer-brand__slogan">{{settings.site_desc}}。<br>{{settings.site_slogan}}</p>
+        <div class="footer-social">
+          <div class="footer-social__qr"><img src="/assets/svg/qr-1.svg" alt="公众号二维码" width="76" height="76"></div>
+          <div class="footer-social__text">扫码关注<br>{{settings.site_short}}公众号<br>获取最新动态</div>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__title">关于我们</h3>
+        <a href="/about.html#brief">公司简介</a>
+        <a href="/about.html#culture">企业文化</a>
+        <a href="/about.html#history">发展历程</a>
+        <a href="/about.html#honor">荣誉资质</a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__title">集团业务</h3>
+        {{#each footerBusinesses}}
+        <a href="/detail/{{slug}}.html">{{name}}</a>
+        {{/each}}
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__title">企业模式</h3>
+        <a href="/mode.html#fzms">发展模式</a>
+        <a href="/mode.html#qycyl">企业产业链</a>
+        <a href="/mode.html#shfwq">15分钟便民生活圈</a>
+        <a href="/mode.html#lhjs">六化建设</a>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col__title">新闻资讯</h3>
+        {{#each footerCategories}}
+        <a href="/news/{{id}}.html">{{name}}</a>
+        {{/each}}
+        <a href="/duty.html">社会责任</a>
+      </div>
+
+      <div class="footer-col footer-col--contact">
+        <h3 class="footer-col__title">联系我们</h3>
+        <div class="footer-contact__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+          <a href="tel:{{settings.phone}}"><strong>{{settings.phone}}</strong>工作日 9:00 - 18:00</a>
+        </div>
+        <div class="footer-contact__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+          <a href="mailto:{{settings.email}}">{{settings.email}}</a>
+        </div>
+        <div class="footer-contact__item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <span>{{settings.address}}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>{{settings.copyright}}</span>
+      <div class="footer-bottom__links">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">{{settings.icp}}</a>
+        {{#if settings.police_no}}
+        <a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener noreferrer">{{settings.police_no}}</a>
+        {{/if}}
+        <a href="/sitemap.xml">网站地图</a>
+        <a href="/admin/">后台管理</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="/js/main.js" defer></script>
+<script src="/js/{{pageCss}}.js" defer></script>
+</body>
+</html>

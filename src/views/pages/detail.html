@@ -1,0 +1,94 @@
+<!-- ==========================================================
+     集团业务 · 详情
+     ========================================================== -->
+
+<section class="detail-hero">
+  <img class="detail-hero__bg" src="{{biz.cover}}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="detail-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <a href="/product.html">集团业务</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">{{biz.name}}</span>
+      </nav>
+
+      <div class="detail-hero__no num">{{biz.no}}</div>
+      <h1 class="detail-hero__title">{{biz.name}}</h1>
+      <p class="detail-hero__summary">{{biz.summary}}</p>
+
+      <div class="detail-hero__tags">
+        {{#each biz.tagList}}
+        <span>{{.}}</span>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section detail-body">
+  <div class="container">
+    <div class="detail-grid">
+      <!-- 正文 -->
+      <article class="detail-article prose" data-reveal>
+        {{{biz.content}}}
+      </article>
+
+      <!-- 侧栏 -->
+      <aside class="detail-aside">
+        <div class="aside-card" data-reveal="right">
+          <h3 class="aside-card__title">其他业务板块</h3>
+          <ul class="aside-list">
+            {{#each others}}
+            <li>
+              <a href="/detail/{{slug}}.html">
+                <img src="{{cover}}" alt="" loading="lazy">
+                <span>
+                  <span class="aside-list__name">{{name}}</span>
+                  <span class="aside-list__meta">查看详情</span>
+                </span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+              </a>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+
+        <div class="aside-cta" data-reveal="right">
+          <h3>想了解更多？</h3>
+          <p>欢迎与我们沟通合作可能，我们会尽快与您联系。</p>
+          <a class="btn btn--primary btn--sm" href="/contact.html#messages" style="width:100%">在线留言</a>
+          <a class="aside-cta__phone" href="tel:{{s.phone}}">{{s.phone}}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section--paper detail-more">
+  <div class="container">
+    <div class="sec-head sec-head--center" data-reveal>
+      <div class="sec-head__kicker">MORE</div>
+      <h2 class="sec-head__title">继续了解</h2>
+    </div>
+    <div class="detail-more__grid">
+      <a class="detail-more__card" href="/mode.html" data-reveal>
+        <span class="detail-more__kicker">BUSINESS MODEL</span>
+        <h3>企业模式</h3>
+        <p>发展模式、企业产业链、15 分钟便民生活圈与六化建设。</p>
+        <span class="link-arrow">前往查看
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </span>
+      </a>
+      <a class="detail-more__card" href="/duty.html" data-reveal>
+        <span class="detail-more__kicker">RESPONSIBILITY</span>
+        <h3>社会责任</h3>
+        <p>关爱帮扶、创文创卫与振兴乡村的具体实践。</p>
+        <span class="link-arrow">前往查看
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

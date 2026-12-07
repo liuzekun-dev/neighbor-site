@@ -1,0 +1,452 @@
+/* ==========================================================
+   招商合作
+   ========================================================== */
+
+/* ---------------- 招商信息 ---------------- */
+.contact-invest__head { margin-bottom: 44px; }
+
+.invest-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.92fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.invest-card {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 34px;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  transition: all 0.5s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.invest-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+}
+
+.invest-card--main {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.invest-card--main:hover { transform: translateY(-6px); }
+
+.invest-card--main::before {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200, 22, 29, 0.35), transparent 70%);
+}
+
+.invest-card__badge {
+  align-self: flex-start;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background: var(--vermilion);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  margin-bottom: 22px;
+}
+
+.invest-card__badge--alt {
+  background: var(--vermilion-wash);
+  color: var(--vermilion);
+}
+
+.invest-card__title {
+  font-size: clamp(20px, 2.2vw, 26px);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+  line-height: 1.45;
+}
+
+.invest-card--main .invest-card__title { color: #fff; }
+
+.invest-card__text {
+  font-size: 14px;
+  line-height: 1.95;
+  color: var(--ink-3);
+  margin-bottom: 24px;
+}
+
+.invest-card--main .invest-card__text { color: rgba(255, 255, 255, 0.6); }
+
+.invest-card__list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex: 1;
+}
+
+.invest-card__list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: var(--ink-3);
+}
+
+.invest-card--main .invest-card__list li { color: rgba(255, 255, 255, 0.62); }
+
+.invest-card__list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  opacity: 0.7;
+}
+
+.invest-card--main .invest-card__list li::before { background: var(--vermilion-light); opacity: 1; }
+
+.invest-card__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 22px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.4s var(--ease);
+  margin-top: auto;
+}
+
+.invest-card--main .invest-card__tel { background: rgba(255, 255, 255, 0.07); }
+
+.invest-card:not(.invest-card--main):not(.invest-card--info) .invest-card__tel {
+  background: var(--paper-2);
+  border-color: var(--line);
+}
+
+.invest-card__tel svg {
+  width: 18px;
+  height: 18px;
+  color: var(--vermilion-light);
+  flex-shrink: 0;
+}
+
+.invest-card__tel .num {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.02em;
+}
+
+.invest-card:not(.invest-card--main) .invest-card__tel .num { color: var(--ink); }
+.invest-card:not(.invest-card--main) .invest-card__tel svg { color: var(--vermilion); }
+
+.invest-card__tel:hover {
+  border-color: var(--vermilion);
+  transform: translateY(-2px);
+}
+
+/* 联系信息卡 */
+.invest-card--info { gap: 4px; }
+
+.info-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-row:first-of-type { padding-top: 4px; }
+
+.info-row__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--vermilion-wash);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.info-row__icon svg { width: 17px; height: 17px; color: var(--vermilion); }
+
+.info-row__label {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--ink-4);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.info-row__value {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.6;
+  transition: color 0.3s;
+}
+
+a.info-row__value:hover { color: var(--vermilion); }
+
+.qr-row {
+  display: flex;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.qr-item {
+  margin: 0;
+  text-align: center;
+  flex: 1;
+}
+
+.qr-item img {
+  width: 100%;
+  max-width: 104px;
+  margin: 0 auto 8px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  padding: 5px;
+  background: #fff;
+}
+
+.qr-item figcaption {
+  font-size: 11.5px;
+  color: var(--ink-4);
+  letter-spacing: 0.04em;
+}
+
+/* ---------------- 留言区 ---------------- */
+.messages-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 72px;
+  align-items: start;
+}
+
+.messages-intro .sec-head { margin-bottom: 32px; }
+
+.messages-tips { display: grid; gap: 18px; }
+
+.messages-tips li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--ink-3);
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.messages-tips__no {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--vermilion);
+  letter-spacing: 0.08em;
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+/* 表单 */
+.messages-form-wrap {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 44px 42px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--line);
+}
+
+.contact-form { display: grid; gap: 22px; }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.field { display: flex; flex-direction: column; gap: 8px; }
+
+.field__label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  letter-spacing: 0.04em;
+}
+
+.req { color: var(--vermilion); }
+
+.field__input {
+  width: 100%;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14.5px;
+  transition: all 0.3s var(--ease);
+  outline: none;
+}
+
+.field__input::placeholder { color: var(--ink-4); }
+
+.field__input:hover { border-color: var(--ink-4); }
+
+.field__input:focus {
+  border-color: var(--vermilion);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(200, 22, 29, 0.08);
+}
+
+.field__input.has-error {
+  border-color: #d9534f;
+  background: #fdf6f6;
+}
+
+.field__textarea {
+  height: auto;
+  min-height: 130px;
+  padding: 14px 16px;
+  line-height: 1.75;
+  resize: vertical;
+}
+
+.field__select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5' fill='none' stroke='%236b6e78' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.field__error {
+  font-size: 12.5px;
+  color: #c0392b;
+  min-height: 0;
+  line-height: 1.5;
+}
+
+.field__foot {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.field__counter {
+  font-size: 12px;
+  color: var(--ink-4);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.contact-form__submit {
+  width: 100%;
+  height: 54px;
+  margin-top: 6px;
+}
+
+.contact-form__submit[disabled] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.form-note {
+  font-size: 12px;
+  color: var(--ink-4);
+  text-align: center;
+  line-height: 1.7;
+}
+
+.form-alert {
+  padding: 14px 18px;
+  border-radius: 10px;
+  background: #fdecec;
+  color: #9e0f16;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+/* 成功态 */
+.form-success {
+  text-align: center;
+  padding: 24px 10px 34px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--line);
+  animation: popIn 0.5s var(--ease-out);
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+.form-success__icon {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: #edf7ef;
+  color: #1d6b36;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+
+.form-success__icon svg { width: 30px; height: 30px; }
+
+.form-success h3 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  letter-spacing: 0.04em;
+}
+
+.form-success p {
+  font-size: 14px;
+  color: var(--ink-3);
+  line-height: 1.8;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1180px) {
+  .invest-grid { grid-template-columns: 1fr 1fr; }
+  .invest-card--info { grid-column: 1 / -1; }
+  .qr-row { padding-top: 8px; }
+  .messages-grid { gap: 48px; }
+}
+
+@media (max-width: 1024px) {
+  .messages-grid { grid-template-columns: 1fr; }
+  .messages-form-wrap { padding: 36px 30px; }
+}
+
+@media (max-width: 768px) {
+  .invest-grid { grid-template-columns: 1fr; }
+  .invest-card { padding: 30px 24px; }
+  .invest-card--info { grid-column: auto; }
+  .info-row__value { font-size: 13.5px; }
+
+  .messages-form-wrap { padding: 26px 20px; border-radius: var(--radius); }
+  .form-row { grid-template-columns: 1fr; gap: 20px; }
+  .contact-form { gap: 18px; }
+  .field__input { height: 48px; }
+  .form-success__icon { width: 52px; height: 52px; }
+  .form-success h3 { font-size: 19px; }
+}

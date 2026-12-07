@@ -1,0 +1,100 @@
+<!-- ==========================================================
+     新闻资讯 · 列表
+     ========================================================== -->
+
+<section class="page-hero">
+  <img class="page-hero__bg" src="/assets/svg/header-news.svg" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <a href="/news.html">新闻资讯</a>
+        {{#if currentCat}}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">{{currentCat.name}}</span>
+        {{else}}
+        <span class="current">全部</span>
+        {{/if}}
+      </nav>
+      <div class="page-hero__line"></div>
+      <h1 class="page-hero__title">新闻资讯</h1>
+      <p class="page-hero__desc">与您分享好邻里的最新动态</p>
+    </div>
+  </div>
+</section>
+
+<section class="section news-page">
+  <div class="container">
+    <div class="news-page__bar">
+      <div class="news-tabs">
+        <a class="news-tab {{#if currentCat}}{{else}}is-active{{/if}}" href="/news.html">全部</a>
+        {{#each cats}}
+        <a class="news-tab {{isActiveClass}}" href="/news/{{id}}.html">{{name}}</a>
+        {{/each}}
+      </div>
+      <span class="news-page__count">共 <strong class="num">{{list.total}}</strong> 条</span>
+    </div>
+
+    {{#if list.items}}
+    <div class="news-feed">
+      {{#each list.items}}
+      <article class="feed-item">
+        <a class="feed-item__link" href="/article/{{id}}.html">
+          <div class="feed-item__media">
+            <img src="{{cover}}" alt="{{title}}" loading="lazy">
+          </div>
+          <div class="feed-item__body">
+            <div class="feed-item__meta">
+              <span class="feed-item__cat">{{category_name}}</span>
+              <time class="num" datetime="{{dateFull}}">{{dateFull}}</time>
+              <span class="feed-item__views num">浏览 {{views}}</span>
+            </div>
+            <h2 class="feed-item__title">{{title}}</h2>
+            <p class="feed-item__text">{{summary}}</p>
+            <span class="feed-item__more">
+              阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+            </span>
+          </div>
+        </a>
+      </article>
+      {{/each}}
+    </div>
+
+    {{#if list.multiPage}}
+    <nav class="pager" aria-label="分页">
+      {{#if list.hasPrev}}
+      <a href="{{list.prevUrl}}" aria-label="上一页">上一页</a>
+      {{else}}
+      <span class="is-disabled">上一页</span>
+      {{/if}}
+
+      {{#each list.pageLinks}}
+      {{#if isGap}}
+      <span class="pager__ellipsis">…</span>
+      {{else}}
+      {{#if isCurrent}}
+      <span class="is-current">{{n}}</span>
+      {{else}}
+      <a href="{{url}}">{{n}}</a>
+      {{/if}}
+      {{/if}}
+      {{/each}}
+
+      {{#if list.hasNext}}
+      <a href="{{list.nextUrl}}" aria-label="下一页">下一页</a>
+      {{else}}
+      <span class="is-disabled">下一页</span>
+      {{/if}}
+    </nav>
+    {{/if}}
+
+    {{else}}
+    <div class="empty-state">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+      <p>该栏目暂无内容，敬请期待。</p>
+    </div>
+    {{/if}}
+  </div>
+</section>

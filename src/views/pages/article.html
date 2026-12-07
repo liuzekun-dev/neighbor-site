@@ -1,0 +1,136 @@
+<!-- ==========================================================
+     新闻资讯 · 详情
+     ========================================================== -->
+
+<article class="article">
+  <header class="article-hero">
+    <img class="article-hero__bg" src="{{a.cover}}" alt="" aria-hidden="true">
+    <div class="container">
+      <div class="article-hero__inner">
+        <nav class="page-hero__crumb" aria-label="面包屑">
+          <a href="/">首页</a>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          <a href="/news.html">新闻资讯</a>
+          {{#if a.category_id}}
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          <a href="/news/{{a.category_id}}.html">{{a.category_name}}</a>
+          {{/if}}
+        </nav>
+
+        <span class="article-hero__cat">{{a.category_name}}</span>
+        <h1 class="article-hero__title">{{a.title}}</h1>
+
+        <div class="article-hero__meta">
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.4l3.4 2"/></svg>
+            <time datetime="{{a.published_at}}">{{a.published_at}}</time>
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+            来源：{{a.source}}
+          </span>
+          <span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 12S5.6 5.8 12 5.8 21.8 12 21.8 12 18.4 18.2 12 18.2 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            浏览 {{a.views}} 次
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="article-layout">
+      <!-- 正文 -->
+      <div class="article-main">
+        <div class="article-summary">
+          <span class="article-summary__label">摘要</span>
+          <p>{{a.summary}}</p>
+        </div>
+
+        <div class="article-content prose">
+          {{{a.contentHtml}}}
+        </div>
+
+        <!-- 上一篇 / 下一篇 -->
+        <nav class="article-nav" aria-label="相邻文章">
+          {{#if prev}}
+          <a class="article-nav__item article-nav__item--prev" href="/article/{{prev.id}}.html">
+            <span class="article-nav__label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5L5 12l6.5 6.5"/></svg>
+              上一篇
+            </span>
+            <span class="article-nav__title">{{prev.title}}</span>
+            <span class="article-nav__date num">{{prev.published_at}}</span>
+          </a>
+          {{else}}
+          <span class="article-nav__item is-empty"><span class="article-nav__label">已是第一篇</span></span>
+          {{/if}}
+
+          {{#if next}}
+          <a class="article-nav__item article-nav__item--next" href="/article/{{next.id}}.html">
+            <span class="article-nav__label">
+              下一篇
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+            </span>
+            <span class="article-nav__title">{{next.title}}</span>
+            <span class="article-nav__date num">{{next.published_at}}</span>
+          </a>
+          {{else}}
+          <span class="article-nav__item is-empty article-nav__item--next"><span class="article-nav__label">已是最后一篇</span></span>
+          {{/if}}
+        </nav>
+
+        <div class="article-back">
+          <a class="btn btn--outline btn--sm" href="{{#if a.category_id}}/news/{{a.category_id}}.html{{else}}/news.html{{/if}}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5L5 12l6.5 6.5"/></svg>
+            返回列表
+          </a>
+        </div>
+      </div>
+
+      <!-- 侧栏 -->
+      <aside class="article-aside">
+        <div class="aside-card">
+          <h3 class="aside-card__title">新闻栏目</h3>
+          <ul class="article-cats">
+            <li><a href="/news.html">全部资讯</a></li>
+            {{#each cats}}
+            <li><a href="/news/{{id}}.html">{{name}}</a></li>
+            {{/each}}
+          </ul>
+        </div>
+
+        <div class="aside-cta">
+          <h3>招商合作</h3>
+          <p>项目招商与商铺招商通道开放中，欢迎垂询。</p>
+          <a class="btn btn--primary btn--sm" href="/contact.html#messages" style="width:100%">在线留言</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- 相关推荐 -->
+    {{#if related}}
+    <section class="related">
+      <div class="related__head">
+        <h2 class="related__title">更多新闻推荐</h2>
+        <a class="link-arrow" href="/news.html">查看全部
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </a>
+      </div>
+      <div class="related__grid">
+        {{#each related}}
+        <a class="related-card" href="/article/{{id}}.html">
+          <div class="related-card__media">
+            <img src="{{cover}}" alt="{{title}}" loading="lazy">
+          </div>
+          <div class="related-card__body">
+            <time class="num" datetime="{{dateFull}}">{{dateFull}}</time>
+            <h3>{{title}}</h3>
+          </div>
+        </a>
+        {{/each}}
+      </div>
+    </section>
+    {{/if}}
+  </div>
+</article>

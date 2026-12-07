@@ -1,0 +1,104 @@
+<!-- ==========================================================
+     集团业务 · 列表
+     ========================================================== -->
+
+<section class="page-hero">
+  <img class="page-hero__bg" src="/assets/svg/header-product.svg" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">集团业务</span>
+      </nav>
+      <div class="page-hero__line"></div>
+      <h1 class="page-hero__title">集团业务</h1>
+      <p class="page-hero__desc">一站式社区邻里生活服务中心的四块拼图：智慧农贸、邻里中心、团膳餐饮与特色街区。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section product-list">
+  <div class="container">
+    <div class="product-intro" data-reveal>
+      <div class="product-intro__num num">04</div>
+      <p class="product-intro__text">
+        我们围绕居民"一日三餐"与"衣食住行"，构建从生产、物流到终端服务的完整链条。
+        四大业务板块彼此协同：<strong>农贸</strong>解决"买得到"，
+        <strong>邻里中心</strong>解决"买得全"，
+        <strong>团膳餐饮</strong>解决"吃得好"，
+        <strong>特色街区</strong>解决"留得住"。
+      </p>
+    </div>
+
+    <div class="biz-list">
+      {{#each businesses}}
+      <article class="biz-row" data-reveal>
+        <a class="biz-row__link" href="/detail/{{slug}}.html" aria-label="{{name}}详情">
+          <div class="biz-row__media">
+            <img src="{{cover}}" alt="{{name}}" loading="lazy">
+            <span class="biz-row__no num">{{no}}</span>
+          </div>
+
+          <div class="biz-row__body">
+            <div class="biz-row__head">
+              <h2 class="biz-row__title">{{name}}</h2>
+              <span class="biz-row__arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+              </span>
+            </div>
+            <p class="biz-row__text">{{summary}}</p>
+            <div class="biz-row__tags">
+              {{#each tagList}}
+              <span>{{.}}</span>
+              {{/each}}
+            </div>
+          </div>
+        </a>
+      </article>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- 链路示意 -->
+<section class="section section--paper product-chain">
+  <div class="container">
+    <div class="sec-head sec-head--center" data-reveal>
+      <div class="sec-head__kicker">INDUSTRY CHAIN</div>
+      <h2 class="sec-head__title">四大板块，一条链</h2>
+      <p class="sec-head__desc">种养基地 → 生鲜物流 → 中央厨房 → 门店终端 → 百姓餐桌，环环相扣。</p>
+    </div>
+    <div class="chain-flow" data-reveal>
+      <div class="chain-node">
+        <span class="chain-node__no num">01</span>
+        <h3>种养基地</h3>
+        <p>规模化特色农产品种植与养殖</p>
+      </div>
+      <div class="chain-arrow" aria-hidden="true"></div>
+      <div class="chain-node">
+        <span class="chain-node__no num">02</span>
+        <h3>生鲜物流</h3>
+        <p>冷链储运、加工与检测一体</p>
+      </div>
+      <div class="chain-arrow" aria-hidden="true"></div>
+      <div class="chain-node">
+        <span class="chain-node__no num">03</span>
+        <h3>中央厨房</h3>
+        <p>标准化净菜与团膳出品</p>
+      </div>
+      <div class="chain-arrow" aria-hidden="true"></div>
+      <div class="chain-node">
+        <span class="chain-node__no num">04</span>
+        <h3>门店终端</h3>
+        <p>菜场、邻里中心、生活超市</p>
+      </div>
+      <div class="chain-arrow" aria-hidden="true"></div>
+      <div class="chain-node chain-node--end">
+        <span class="chain-node__no num">05</span>
+        <h3>百姓餐桌</h3>
+        <p>扫码溯源，安心可查</p>
+      </div>
+    </div>
+  </div>
+</section>

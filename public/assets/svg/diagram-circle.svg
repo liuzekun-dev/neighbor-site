@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" fill="none">
+    <defs><radialGradient id="glowC" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#C8161D" stop-opacity="0.16"/><stop offset="100%" stop-color="#C8161D" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="300" cy="300" r="290" fill="url(#glowC)"/>
+    <circle cx="300" cy="300" r="130" fill="none" stroke="#C8161D" stroke-width="1.5" stroke-dasharray="7 9" opacity="0.55"/>
+    <circle cx="300" cy="300" r="225" fill="none" stroke="#C8161D" stroke-width="1.5" stroke-dasharray="4 12" opacity="0.3"/>
+    <circle cx="300" cy="300" r="52" fill="#C8161D"/>
+    <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" fill="#fff" text-anchor="middle">
+      <text x="300" y="296" font-weight="700" font-size="14">好邻里</text>
+      <text x="300" y="316" font-size="11" opacity="0.8">生活中心</text>
+    </g>
+    <circle cx="300" cy="75" r="30" fill="#fff" stroke="#E6E0DA"/><text x="300" y="80" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3A3A42" text-anchor="middle">菜场</text><circle cx="494.86" cy="187.5" r="30" fill="#fff" stroke="#E6E0DA"/><text x="494.86" y="192.5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3A3A42" text-anchor="middle">超市</text><circle cx="494.86" cy="412.5" r="30" fill="#fff" stroke="#E6E0DA"/><text x="494.86" y="417.5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3A3A42" text-anchor="middle">餐饮</text><circle cx="300" cy="525" r="30" fill="#fff" stroke="#E6E0DA"/><text x="300" y="530" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3A3A42" text-anchor="middle">教育</text><circle cx="105.14" cy="412.5" r="30" fill="#fff" stroke="#E6E0DA"/><text x="105.14" y="417.5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3A3A42" text-anchor="middle">医疗</text><circle cx="105.14" cy="187.5" r="30" fill="#fff" stroke="#E6E0DA"/><text x="105.14" y="192.5" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#3A3A42" text-anchor="middle">文体</text>
+    </svg>

@@ -1,0 +1,240 @@
+<!-- ==========================================================
+     关于我们
+     ========================================================== -->
+
+<!-- 头图 -->
+<section class="page-hero">
+  <img class="page-hero__bg" src="{{about.meta.headerImage}}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">{{about.meta.title}}</span>
+      </nav>
+      <div class="page-hero__line"></div>
+      <h1 class="page-hero__title">{{about.meta.title}}</h1>
+      <p class="page-hero__desc">{{about.meta.subtitle}}</p>
+    </div>
+  </div>
+</section>
+
+<!-- 锚点导航 -->
+<nav class="anchors" aria-label="页内导航">
+  <div class="container">
+    <div class="anchors__inner">
+      <a href="#brief">公司简介</a>
+      <a href="#culture">企业文化</a>
+      <a href="#history">发展历程</a>
+      <a href="#honor">荣誉资质</a>
+      <a href="#aboutMap">战略蓝图</a>
+      <a href="#team">团队建设</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ---------- 公司简介 ---------- -->
+<section class="section about-brief" id="brief">
+  <div class="container">
+    <div class="about-brief__grid">
+      <div class="about-brief__media" data-reveal="left">
+        <img src="{{about.intro.image}}" alt="集团业务场景示意" loading="lazy">
+        <div class="about-brief__year">
+          <span class="about-brief__year-num num">{{about.intro.year}}</span>
+          <span class="about-brief__year-label">品牌创立</span>
+        </div>
+      </div>
+
+      <div class="about-brief__body" data-reveal="right">
+        <div class="sec-head">
+          <div class="sec-head__kicker">COMPANY PROFILE</div>
+          <h2 class="sec-head__title">{{about.intro.lead}}</h2>
+        </div>
+        <div class="prose">
+          {{#each about.intro.paragraphs}}
+          <p>{{.}}</p>
+          {{/each}}
+        </div>
+
+        <div class="about-stats">
+          {{#each about.stats}}
+          <div class="about-stat">
+            <div class="about-stat__num">
+              <span class="num" data-count="{{value}}" data-format="{{format}}">0</span>
+              <span class="about-stat__suffix">{{suffix}}</span>
+            </div>
+            <div class="about-stat__label">{{label}}</div>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 企业文化 ---------- -->
+<section class="section section--paper about-culture" id="culture">
+  <div class="container">
+    <div class="sec-head sec-head--center" data-reveal>
+      <div class="sec-head__kicker">CULTURE</div>
+      <h2 class="sec-head__title">企业文化</h2>
+      <p class="sec-head__desc">四句话，定义了我们为什么存在、要去哪里、如何做事。</p>
+    </div>
+
+    <div class="culture-grid">
+      {{#each about.culture}}
+      <div class="culture-card" data-reveal>
+        <div class="culture-card__no num">{{no}}</div>
+        <div class="culture-card__icon">
+          <img src="/assets/svg/icon-{{icon}}.svg" alt="" aria-hidden="true">
+        </div>
+        <h3 class="culture-card__title">{{title}}</h3>
+        <p class="culture-card__text">{{text}}</p>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 发展历程 ---------- -->
+<section class="section about-history" id="history">
+  <div class="container">
+    <div class="sec-head sec-head--center" data-reveal>
+      <div class="sec-head__kicker">MILESTONES</div>
+      <h2 class="sec-head__title">发展历程</h2>
+      <p class="sec-head__desc">二十余年，从一包酱菜到一个社区生活服务生态。</p>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline__line"><span class="timeline__progress" data-timeline-progress></span></div>
+    <div class="container timeline__inner">
+      {{#each about.history}}
+      <article class="tl-item {{#if isFuture}}tl-item--future{{/if}}" data-reveal>
+        <div class="tl-item__year num">{{year}}</div>
+        <div class="tl-item__dot"></div>
+        <div class="tl-item__body">
+          <span class="tl-item__tag">{{tag}}</span>
+          <p class="tl-item__text">{{text}}</p>
+        </div>
+      </article>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 荣誉资质 ---------- -->
+<section class="section section--paper about-honor" id="honor">
+  <div class="container">
+    <div class="about-honor__head" data-reveal>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">HONORS</div>
+        <h2 class="sec-head__title">荣誉资质</h2>
+        <p class="sec-head__desc">每一份认证，都是对"认真做好民生事"的注脚。</p>
+      </div>
+      <div class="about-honor__tabs" role="tablist" aria-label="荣誉与报道切换">
+        <button class="about-honor__tab is-active" data-honor-tab="honor" role="tab" aria-selected="true">荣誉资质</button>
+        <button class="about-honor__tab" data-honor-tab="media" role="tab" aria-selected="false">媒体报道</button>
+      </div>
+    </div>
+
+    <div class="about-honor__panel" data-honor-panel="honor">
+      <div class="honor-grid">
+        {{#each about.honors}}
+        <button class="honor-card" data-lightbox="{{image}}" data-caption="{{title}}" aria-label="查看证书大图">
+          <img src="{{image}}" alt="{{title}}" loading="lazy">
+          <span class="honor-card__zoom">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg>
+          </span>
+        </button>
+        {{/each}}
+      </div>
+      <p class="honor-note">· 以上为证书示意占位图，上线时请替换为真实扫描件 ·</p>
+    </div>
+
+    <div class="about-honor__panel" data-honor-panel="media" hidden>
+      <div class="media-grid">
+        {{#each about.media}}
+        <article class="media-card">
+          <div class="media-card__media">
+            <img src="{{image}}" alt="{{title}}" loading="lazy">
+            <span class="media-card__play">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.4l5.6 3.6-5.6 3.6z" fill="currentColor" stroke="none"/></svg>
+            </span>
+          </div>
+          <div class="media-card__body">
+            <span class="media-card__meta">{{source}} · {{date}}</span>
+            <h3 class="media-card__title">{{title}}</h3>
+          </div>
+        </article>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 战略蓝图 ---------- -->
+<section class="section about-map" id="aboutMap">
+  <div class="container">
+    <div class="about-map__grid">
+      <div class="about-map__body" data-reveal="left">
+        <div class="sec-head">
+          <div class="sec-head__kicker">STRATEGY</div>
+          <h2 class="sec-head__title">战略蓝图</h2>
+          <p class="sec-head__desc">{{about.blueprint.lead}}</p>
+        </div>
+        <div class="prose">
+          {{#each about.blueprint.paragraphs}}
+          <p>{{.}}</p>
+          {{/each}}
+        </div>
+        <div class="pillars">
+          {{#each about.blueprint.pillars}}
+          <div class="pillar">
+            <span class="pillar__no num">{{no}}</span>
+            <h3 class="pillar__title">{{title}}</h3>
+            <p class="pillar__text">{{text}}</p>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+
+      <div class="about-map__visual" data-reveal="right">
+        <img src="{{about.blueprint.image}}" alt="社区服务圈示意" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 团队建设 ---------- -->
+<section class="section section--ink about-team" id="team">
+  <div class="container">
+    <div class="sec-head" data-reveal>
+      <div class="sec-head__kicker" style="color:#e8552f">TEAM</div>
+      <h2 class="sec-head__title">团队建设</h2>
+      <p class="sec-head__desc">{{about.team.lead}}</p>
+    </div>
+
+    <div class="about-team__grid">
+      <div class="about-team__text" data-reveal="left">
+        {{#each about.team.paragraphs}}
+        <p>{{.}}</p>
+        {{/each}}
+        <ul class="about-team__list">
+          <li><span class="num">7</span>天新员工入职训练</li>
+          <li><span class="num">3</span>级店长培养体系</li>
+          <li><span class="num">12</span>项一线岗位技能认证</li>
+        </ul>
+      </div>
+
+      <div class="about-team__photos" data-reveal="right">
+        {{#each about.team.photos}}
+        <figure class="team-photo">
+          <img src="{{image}}" alt="{{title}}" loading="lazy">
+          <figcaption>{{title}}</figcaption>
+        </figure>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,155 @@
+<!-- 控制台 -->
+<div class="stats">
+  <div class="stat stat--accent">
+    <div class="stat__label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+      未读留言
+    </div>
+    <div class="stat__value">{{counts.unread}}</div>
+    <div class="stat__hint">共 {{counts.messages}} 条留言</div>
+  </div>
+
+  <div class="stat stat--ok">
+    <div class="stat__label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+      已发布新闻
+    </div>
+    <div class="stat__value">{{counts.articles}}</div>
+    <div class="stat__hint">{{#if counts.drafts}}另有 {{counts.drafts}} 篇草稿{{else}}暂无草稿{{/if}}</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat__label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.2 12S5.6 5.8 12 5.8 21.8 12 21.8 12 18.4 18.2 12 18.2 2.2 12 2.2 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+      新闻总浏览
+    </div>
+    <div class="stat__value">{{counts.views}}</div>
+    <div class="stat__hint">所有已发布文章累计</div>
+  </div>
+
+  <div class="stat">
+    <div class="stat__label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V8l6-4 6 4v13"/><path d="M10 21v-5h4v5"/></svg>
+      业务板块
+    </div>
+    <div class="stat__value">{{counts.businesses}}</div>
+    <div class="stat__hint">前台展示中的业务</div>
+  </div>
+</div>
+
+<!-- 最新留言 -->
+<div class="card">
+  <div class="card__head">
+    <h2 class="card__title">最新留言</h2>
+    <a class="btn-link" href="/admin/messages">全部留言 →</a>
+  </div>
+
+  {{#if recentMessages}}
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th class="cell-narrow">状态</th>
+          <th>称呼</th>
+          <th>联系方式</th>
+          <th>意向</th>
+          <th>内容摘要</th>
+          <th class="cell-narrow">时间</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each recentMessages}}
+        <tr class="{{#if is_read}}{{else}}is-unread{{/if}}">
+          <td>
+            {{#if is_read}}
+            <span class="badge badge--muted">已读</span>
+            {{else}}
+            <span class="badge badge--danger badge--dot">未读</span>
+            {{/if}}
+          </td>
+          <td class="cell-title">{{name}}</td>
+          <td class="cell-muted">{{phone}}</td>
+          <td><span class="badge badge--info">{{subject}}</span></td>
+          <td class="cell-muted" style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{content}}</td>
+          <td class="cell-narrow cell-muted">{{created_at}}</td>
+          <td class="cell-actions"><a class="btn-link" href="/admin/messages/{{id}}">查看</a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="adm-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+    <p>还没有收到留言</p>
+  </div>
+  {{/if}}
+</div>
+
+<!-- 最近更新 -->
+<div class="card">
+  <div class="card__head">
+    <h2 class="card__title">最近更新的新闻</h2>
+    <a class="btn-link" href="/admin/articles">全部新闻 →</a>
+  </div>
+
+  {{#if recentArticles}}
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th>标题</th>
+          <th class="cell-narrow">栏目</th>
+          <th class="cell-narrow">状态</th>
+          <th class="cell-narrow">更新时间</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each recentArticles}}
+        <tr>
+          <td class="cell-title">{{title}}</td>
+          <td class="cell-narrow"><span class="badge badge--muted">{{category_name}}</span></td>
+          <td class="cell-narrow">
+            {{#if is_draft}}
+            <span class="badge badge--warn">草稿</span>
+            {{else}}
+            <span class="badge badge--ok">已发布</span>
+            {{/if}}
+          </td>
+          <td class="cell-narrow cell-muted">{{updated_at}}</td>
+          <td class="cell-actions"><a class="btn-link" href="/admin/articles/{{id}}">编辑</a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="adm-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+    <p>还没有新闻内容</p>
+    <a class="btn-adm btn-adm--primary" href="/admin/articles/new">发布第一篇新闻</a>
+  </div>
+  {{/if}}
+</div>
+
+<!-- 使用提示 -->
+<div class="card">
+  <div class="card__head">
+    <h2 class="card__title">上线前检查清单</h2>
+  </div>
+  <div class="card__body">
+    <div class="adm-alert adm-alert--info" style="margin-bottom:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.1"/></svg>
+      以下事项建议在上线前逐项确认，避免合规与安全问题。
+    </div>
+    <ul style="display:grid;gap:12px;font-size:13.5px;color:var(--adm-text-2);line-height:1.8">
+      <li>① 在「站点设置」中填写真实的公司信息、电话、地址与 <strong>ICP 备案号</strong>。</li>
+      <li>② 在「修改密码」中把初始密码换成足够复杂的密码。</li>
+      <li>③ 用真实新闻替换示例文章，并删除示例留言。</li>
+      <li>④ 荣誉资质与项目案例的占位图，替换为真实证书扫描件与实拍照片。</li>
+      <li>⑤ 部署时设置环境变量 <code>ADMIN_PASS</code>，并通过 Nginx 配置 HTTPS。</li>
+    </ul>
+  </div>
+</div>

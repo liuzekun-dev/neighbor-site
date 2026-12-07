@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>登录 · 内容管理系统</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="login-body">
+
+<div class="login">
+  <div class="login__visual">
+    <img src="/assets/svg/banner-01.svg" alt="" aria-hidden="true">
+    <div class="login__visual-overlay"></div>
+    <div class="login__visual-text">
+      <img src="/assets/svg/logo.svg" alt="" width="56" height="56" class="login__logo">
+      <h1>{{settings.site_name}}</h1>
+      <p>内容管理系统</p>
+      <ul>
+        <li>新闻发布与栏目管理</li>
+        <li>留言查看与跟进</li>
+        <li>首图与站点信息维护</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="login__form-wrap">
+    <form class="login__form" method="post" action="/admin/login">
+      <h2 class="login__title">管理员登录</h2>
+      <p class="login__sub">请输入后台账号与密码</p>
+
+      {{#if error}}
+      <div class="login__error" role="alert">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>
+        {{error}}
+      </div>
+      {{/if}}
+
+      <label class="login__field">
+        <span>账号</span>
+        <input type="text" name="username" required autofocus autocomplete="username" placeholder="请输入账号" value="{{username}}">
+      </label>
+
+      <label class="login__field">
+        <span>密码</span>
+        <input type="password" name="password" required autocomplete="current-password" placeholder="请输入密码">
+      </label>
+
+      <button class="login__submit" type="submit">
+        登录
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+      </button>
+
+      <p class="login__note">初始账号请查阅启动日志或部署文档，登录后请立即修改密码。</p>
+    </form>
+
+    <a class="login__back" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5L5 12l6.5 6.5"/></svg>
+      返回网站首页
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

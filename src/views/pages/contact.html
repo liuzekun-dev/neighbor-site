@@ -1,0 +1,212 @@
+<!-- ==========================================================
+     招商合作
+     ========================================================== -->
+
+<section class="page-hero">
+  <img class="page-hero__bg" src="/assets/svg/header-contact.svg" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">招商合作</span>
+      </nav>
+      <div class="page-hero__line"></div>
+      <h1 class="page-hero__title">招商合作</h1>
+      <p class="page-hero__desc">企业可持续发展的能力，不仅体现在经济效益，也体现在对员工、对社会的积极影响上。</p>
+    </div>
+  </div>
+</section>
+
+<nav class="anchors" aria-label="页内导航">
+  <div class="container">
+    <div class="anchors__inner">
+      <a href="#xmzs">项目招商</a>
+      <a href="#xmzs">商铺招商</a>
+      <a href="#messages">合作留言</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ---------- 招商信息 ---------- -->
+<section class="section contact-invest" id="xmzs">
+  <div class="container">
+    <div class="contact-invest__head" data-reveal>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">INVESTMENT</div>
+        <h2 class="sec-head__title">认真做好民生事　勤奋扎根一座城</h2>
+        <p class="sec-head__desc">我们开放两类合作：项目级合作（新建/托管运营）与商铺级合作（品牌入驻）。</p>
+      </div>
+    </div>
+
+    <div class="invest-grid">
+      <article class="invest-card invest-card--main" data-reveal>
+        <span class="invest-card__badge">项目招商</span>
+        <h3 class="invest-card__title">社区商业项目合作</h3>
+        <p class="invest-card__text">适合开发商、物业、地方政府平台公司：我们提供从前期定位、业态规划、设计施工到招商运营的全流程服务。</p>
+        <ul class="invest-card__list">
+          <li>邻里中心 / 智慧农贸市场整体打造</li>
+          <li>存量商业体改造与焕新运营</li>
+          <li>社区便民生活圈共建</li>
+        </ul>
+        <a class="invest-card__tel" href="tel:{{s.invest_project_phone}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+          <span class="num">{{s.invest_project_phone}}</span>
+        </a>
+      </article>
+
+      <article class="invest-card" data-reveal>
+        <span class="invest-card__badge invest-card__badge--alt">商铺招商</span>
+        <h3 class="invest-card__title">品牌与商户入驻</h3>
+        <p class="invest-card__text">适合餐饮、零售、生活服务类商户：我们提供稳定客流、统一运营与数字化工具支持。</p>
+        <ul class="invest-card__list">
+          <li>多城门店点位可选</li>
+          <li>统一收银与会员营销</li>
+          <li>开业活动与流量扶持</li>
+        </ul>
+        <a class="invest-card__tel" href="tel:{{s.invest_shop_phone}}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+          <span class="num">{{s.invest_shop_phone}}</span>
+        </a>
+      </article>
+
+      <article class="invest-card invest-card--info" data-reveal>
+        <h3 class="invest-card__title">联系信息</h3>
+        <div class="info-row">
+          <span class="info-row__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          </span>
+          <div>
+            <span class="info-row__label">ADD　联系地址</span>
+            <span class="info-row__value">{{s.address}}</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-row__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 5.5 8-5.5"/></svg>
+          </span>
+          <div>
+            <span class="info-row__label">Email　期待您的来信</span>
+            <a class="info-row__value" href="mailto:{{s.email}}">{{s.email}}</a>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-row__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.2 3.5h3l1.6 4-2 1.4a12 12 0 0 0 6.3 6.3l1.4-2 4 1.6v3a2.5 2.5 0 0 1-2.7 2.5C10.8 19.6 4.4 13.2 3.7 6.2A2.5 2.5 0 0 1 6.2 3.5z"/></svg>
+          </span>
+          <div>
+            <span class="info-row__label">TEL　全国服务热线</span>
+            <a class="info-row__value num" href="tel:{{s.phone}}">{{s.phone}}</a>
+          </div>
+        </div>
+
+        <div class="qr-row">
+          <figure class="qr-item">
+            <img src="/assets/svg/qr-1.svg" alt="公众号二维码" width="104" height="104" loading="lazy">
+            <figcaption>关注公众号</figcaption>
+          </figure>
+          <figure class="qr-item">
+            <img src="/assets/svg/qr-2.svg" alt="招商客服二维码" width="104" height="104" loading="lazy">
+            <figcaption>招商客服</figcaption>
+          </figure>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 合作留言 ---------- -->
+<section class="section section--paper contact-messages" id="messages">
+  <div class="container">
+    <div class="messages-grid">
+      <div class="messages-intro" data-reveal="left">
+        <div class="sec-head">
+          <div class="sec-head__kicker">CONTACT US</div>
+          <h2 class="sec-head__title">合作留言</h2>
+          <p class="sec-head__desc">热忱欢迎社会各界与我们联系，我们全天恭候您的垂询。留言将由专人跟进，请留下可靠的联系方式。</p>
+        </div>
+
+        <ul class="messages-tips">
+          <li>
+            <span class="messages-tips__no num">01</span>
+            <span>说明您的合作方向与大致规模，便于我们快速匹配。</span>
+          </li>
+          <li>
+            <span class="messages-tips__no num">02</span>
+            <span>如需面谈，请一并告知方便的时间段。</span>
+          </li>
+          <li>
+            <span class="messages-tips__no num">03</span>
+            <span>我们承诺信息仅用于业务沟通，不作他用。</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="messages-form-wrap" data-reveal="right">
+        {{#if ok}}
+        <div class="form-success" role="status">
+          <span class="form-success__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+          <h3>留言已提交</h3>
+          <p>感谢您的关注，我们会尽快与您取得联系。</p>
+        </div>
+        {{/if}}
+
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label class="field__label" for="f-name">您的称呼 <span class="req">*</span></label>
+              <input class="field__input" type="text" id="f-name" name="name" placeholder="请输入您的姓名" required maxlength="30" autocomplete="name">
+              <span class="field__error" data-error-for="name"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-phone">联系电话 <span class="req">*</span></label>
+              <input class="field__input" type="tel" id="f-phone" name="phone" placeholder="手机号或座机号" required maxlength="20" autocomplete="tel">
+              <span class="field__error" data-error-for="phone"></span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label class="field__label" for="f-company">公司 / 单位</label>
+              <input class="field__input" type="text" id="f-company" name="company" placeholder="选填" maxlength="60" autocomplete="organization">
+            </div>
+            <div class="field">
+              <label class="field__label" for="f-email">邮箱</label>
+              <input class="field__input" type="email" id="f-email" name="email" placeholder="选填" maxlength="80" autocomplete="email">
+              <span class="field__error" data-error-for="email"></span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-subject">合作意向</label>
+            <select class="field__input field__select" id="f-subject" name="subject">
+              <option value="项目招商">项目招商（开发 / 物业 / 政府平台）</option>
+              <option value="商铺招商">商铺招商（品牌 / 商户入驻）</option>
+              <option value="合作留言">其他合作或咨询</option>
+              <option value="求职咨询">求职与招聘咨询</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="f-content">留言内容 <span class="req">*</span></label>
+            <textarea class="field__input field__textarea" id="f-content" name="content" rows="5" placeholder="请简要描述您的需求（至少 5 个字）" required maxlength="1000"></textarea>
+            <div class="field__foot">
+              <span class="field__error" data-error-for="content"></span>
+              <span class="field__counter"><span data-counter>0</span>/1000</span>
+            </div>
+          </div>
+
+          <button class="btn btn--primary contact-form__submit" type="submit">
+            <span class="contact-form__submit-text">提交留言</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+          </button>
+
+          <p class="form-note">提交即表示同意我们通过您留下的联系方式与您沟通。</p>
+          <div class="form-alert" data-form-alert hidden></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,208 @@
+<!-- ==========================================================
+     企业模式
+     ========================================================== -->
+
+<section class="page-hero">
+  <img class="page-hero__bg" src="{{mode.meta.headerImage}}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">企业模式</span>
+      </nav>
+      <div class="page-hero__line"></div>
+      <h1 class="page-hero__title">{{mode.meta.title}}</h1>
+      <p class="page-hero__desc">{{mode.meta.subtitle}}</p>
+    </div>
+  </div>
+</section>
+
+<nav class="anchors" aria-label="页内导航">
+  <div class="container">
+    <div class="anchors__inner">
+      <a href="#fzms">发展模式</a>
+      <a href="#qycyl">企业产业链</a>
+      <a href="#shfwq">15分钟便民生活圈</a>
+      <a href="#lhjs">六化建设</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ---------- 发展模式 ---------- -->
+<section class="section mode-section" id="fzms">
+  <div class="container">
+    <div class="mode-head" data-reveal>
+      <span class="mode-head__no num">01</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">MODEL</div>
+        <h2 class="sec-head__title">{{mode.model.title}}</h2>
+        <p class="sec-head__desc">{{mode.model.subtitle}}</p>
+      </div>
+    </div>
+
+    <p class="mode-lead" data-reveal>{{mode.model.lead}}</p>
+
+    <div class="triad">
+      {{#each mode.model.triad}}
+      <div class="triad__card" data-reveal>
+        <div class="triad__icon">
+          <img src="/assets/svg/icon-{{icon}}.svg" alt="" aria-hidden="true">
+        </div>
+        <h3 class="triad__title">{{title}}</h3>
+        <span class="triad__sub">{{desc}}</span>
+        <ul class="triad__list">
+          {{#each points}}
+          <li>{{.}}</li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="triad__core" data-reveal>
+      <span class="triad__core-label">底层逻辑</span>
+      <span class="triad__core-text">百姓富足 · 政府满意 · 商户盈利</span>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 企业产业链 ---------- -->
+<section class="section section--ink mode-section" id="qycyl">
+  <div class="container">
+    <div class="mode-head" data-reveal>
+      <span class="mode-head__no num">02</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker" style="color:#e8552f">INDUSTRY CHAIN</div>
+        <h2 class="sec-head__title">{{mode.chain.title}}</h2>
+        <p class="sec-head__desc">{{mode.chain.subtitle}}</p>
+      </div>
+    </div>
+
+    <p class="mode-lead mode-lead--ink" data-reveal>{{mode.chain.lead}}</p>
+
+    <div class="chain-steps">
+      {{#each mode.chain.nodes}}
+      <div class="chain-step" data-reveal>
+        <div class="chain-step__top">
+          <span class="chain-step__no num">{{no}}</span>
+          <span class="chain-step__icon">
+            <img src="/assets/svg/icon-{{icon}}.svg" alt="" aria-hidden="true">
+          </span>
+        </div>
+        <h3 class="chain-step__title">{{title}}</h3>
+        <p class="chain-step__text">{{text}}</p>
+        {{#if isLast}}{{else}}<div class="chain-step__link" aria-hidden="true"></div>{{/if}}
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 15 分钟便民生活圈 ---------- -->
+<section class="section section--paper mode-section" id="shfwq">
+  <div class="container">
+    <div class="mode-head" data-reveal>
+      <span class="mode-head__no num">03</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">15-MINUTE CIRCLE</div>
+        <h2 class="sec-head__title">{{mode.circle.title}}</h2>
+        <p class="sec-head__desc">{{mode.circle.subtitle}}</p>
+      </div>
+    </div>
+
+    <div class="circle-grid">
+      <div class="circle-visual" data-reveal="left">
+        <img src="{{mode.circle.diagram}}" alt="15 分钟生活圈示意" loading="lazy">
+      </div>
+
+      <div class="circle-body" data-reveal="right">
+        <p class="mode-lead">{{mode.circle.lead}}</p>
+
+        <div class="circle-metrics">
+          {{#each mode.circle.metrics}}
+          <div class="circle-metric">
+            <span class="circle-metric__num num">{{value}}</span>
+            <span class="circle-metric__unit">{{unit}}</span>
+            <span class="circle-metric__label">{{label}}</span>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+
+    <div class="circle-items">
+      {{#each mode.circle.items}}
+      <div class="circle-item" data-reveal>
+        <span class="circle-item__icon">
+          <img src="/assets/svg/icon-{{icon}}.svg" alt="" aria-hidden="true">
+        </span>
+        <h3 class="circle-item__title">{{title}}</h3>
+        <p class="circle-item__text">{{text}}</p>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 六化建设 ---------- -->
+<section class="section mode-section" id="lhjs">
+  <div class="container">
+    <div class="mode-head" data-reveal>
+      <span class="mode-head__no num">04</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">STANDARD</div>
+        <h2 class="sec-head__title">{{mode.six.title}}</h2>
+        <p class="sec-head__desc">{{mode.six.subtitle}}</p>
+      </div>
+    </div>
+
+    <p class="mode-lead" data-reveal>{{mode.six.lead}}</p>
+
+    <div class="six-tabs" role="tablist" aria-label="六化明细">
+      {{#each mode.six.items}}
+      <button class="six-tab {{#if isFirst}}is-active{{/if}}" role="tab" data-six-tab="{{index}}" aria-selected="{{#if isFirst}}true{{else}}false{{/if}}">
+        <span class="six-tab__no num">{{no}}</span>
+        <span class="six-tab__title">{{title}}</span>
+      </button>
+      {{/each}}
+    </div>
+
+    <div class="six-panels">
+      {{#each mode.six.items}}
+      <div class="six-panel {{#if isFirst}}is-active{{/if}}" data-six-panel="{{index}}">
+        <div class="six-panel__head">
+          <span class="six-panel__icon">
+            <img src="/assets/svg/icon-{{icon}}.svg" alt="" aria-hidden="true">
+          </span>
+          <div>
+            <h3 class="six-panel__title">{{no}} · {{title}}</h3>
+            <p class="six-panel__summary">{{summary}}</p>
+          </div>
+        </div>
+        <ul class="six-panel__list">
+          {{#each points}}
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            <span>{{.}}</span>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 结尾 CTA ---------- -->
+<section class="mode-cta">
+  <div class="container">
+    <div class="mode-cta__inner" data-reveal>
+      <h2>想把这套模式带到您的城市？</h2>
+      <p>我们提供从选址、设计、建设到运营的全流程合作方案。</p>
+      <a class="btn btn--primary" href="/contact.html#messages">洽谈合作
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+      </a>
+    </div>
+  </div>
+</section>

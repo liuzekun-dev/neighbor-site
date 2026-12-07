@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}} · 内容管理系统</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/assets/svg/favicon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<div class="admin">
+  <!-- 侧边栏 -->
+  <aside class="side">
+    <div class="side__brand">
+      <img src="/assets/svg/logo.svg" alt="" width="36" height="36">
+      <div>
+        <div class="side__brand-name">{{settings.site_short}}</div>
+        <span class="side__brand-sub">Admin Console</span>
+      </div>
+    </div>
+
+    <div class="side__group">
+      <div class="side__group-label">概览</div>
+      <a class="side__link {{nav.dashboard}}" href="/admin/">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="8" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="5" rx="1.6"/><rect x="3" y="14" width="7.5" height="7" rx="1.6"/><rect x="13.5" y="11" width="7.5" height="10" rx="1.6"/></svg>
+        控制台
+      </a>
+    </div>
+
+    <div class="side__group">
+      <div class="side__group-label">内容</div>
+      <a class="side__link {{nav.articles}}" href="/admin/articles">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+        新闻管理
+      </a>
+      <a class="side__link {{nav.categories}}" href="/admin/categories">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        栏目管理
+      </a>
+      <a class="side__link {{nav.businesses}}" href="/admin/businesses">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V8l6-4 6 4v13"/><path d="M10 21v-5h4v5"/></svg>
+        业务板块
+      </a>
+      <a class="side__link {{nav.banners}}" href="/admin/banners">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 5"/></svg>
+        首页轮播
+      </a>
+    </div>
+
+    <div class="side__group">
+      <div class="side__group-label">互动</div>
+      <a class="side__link {{nav.messages}}" href="/admin/messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.3 7.6L3.5 21l1.4-5.2A8.5 8.5 0 1 1 21 12z"/></svg>
+        留言管理
+        {{#if unreadCount}}
+        <span class="side__badge">{{unreadCount}}</span>
+        {{/if}}
+      </a>
+    </div>
+
+    <div class="side__group">
+      <div class="side__group-label">系统</div>
+      <a class="side__link {{nav.settings}}" href="/admin/settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg>
+        站点设置
+      </a>
+      <a class="side__link {{nav.password}}" href="/admin/password">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        修改密码
+      </a>
+    </div>
+
+    <div class="side__foot">
+      <div class="side__user">
+        <span class="side__avatar">{{adminInitial}}</span>
+        <span>{{adminName}}</span>
+      </div>
+      <form method="post" action="/admin/logout">
+        <button class="side__logout" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 17l5-5-5-5"/><path d="M20 12H9"/><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"/></svg>
+          退出登录
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- 主区 -->
+  <div class="main">
+    <header class="topbar-adm">
+      <h1 class="topbar-adm__title">{{pageHeading}}</h1>
+      <div class="topbar-adm__actions">
+        {{{topActions}}}
+        <a class="view-site" href="/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-8 8"/><path d="M18 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></svg>
+          访问网站
+        </a>
+      </div>
+    </header>
+
+    <div class="content">
+      {{#if flash}}
+      <div class="adm-alert adm-alert--{{flashType}}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg>
+        {{flash}}
+      </div>
+      {{/if}}
+      {{CONTENT}}
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script>
+  // 简易确认与提示
+  document.addEventListener('submit', function (e) {
+    var form = e.target;
+    var msg = form.getAttribute('data-confirm');
+    if (msg && !window.confirm(msg)) {
+      e.preventDefault();
+    }
+  });
+
+  document.querySelectorAll('[data-confirm-link]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!window.confirm(a.getAttribute('data-confirm-link'))) e.preventDefault();
+    });
+  });
+
+  // 图片本地预览
+  document.querySelectorAll('[data-upload]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      var file = input.files && input.files[0];
+      if (!file) return;
+      var preview = document.querySelector(input.getAttribute('data-upload'));
+      if (preview) {
+        preview.innerHTML = '';
+        var img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        preview.appendChild(img);
+      }
+    });
+  });
+
+  // 自动隐藏提示
+  setTimeout(function () {
+    document.querySelectorAll('.adm-alert').forEach(function (el) {
+      el.style.transition = 'opacity .5s';
+      el.style.opacity = '0';
+      setTimeout(function () { el.remove(); }, 520);
+    });
+  }, 4000);
+</script>
+</body>
+</html>

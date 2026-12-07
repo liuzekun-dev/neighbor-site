@@ -1,0 +1,62 @@
+<!-- 业务板块 -->
+<div class="card">
+  <div class="card__head">
+    <h2 class="card__title">业务列表</h2>
+    <span class="badge badge--muted">{{rows.length}} 个板块</span>
+  </div>
+
+  {{#if rows}}
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th class="cell-narrow">封面</th>
+          <th>名称</th>
+          <th class="cell-narrow">标识</th>
+          <th>简介</th>
+          <th class="cell-narrow">按钮文案</th>
+          <th class="cell-narrow">状态</th>
+          <th class="cell-actions">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each rows}}
+        <tr>
+          <td class="cell-narrow"><img class="cover-thumb" src="{{coverOrDefault}}" alt=""></td>
+          <td class="cell-title">{{name}}</td>
+          <td class="cell-narrow cell-muted">{{slug}}</td>
+          <td class="cell-muted" style="max-width:340px">
+            <span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{summary}}</span>
+          </td>
+          <td class="cell-narrow cell-muted">{{tags}}</td>
+          <td class="cell-narrow">{{#if enabled}}<span class="badge badge--ok">启用</span>{{else}}<span class="badge badge--muted">停用</span>{{/if}}</td>
+          <td class="cell-actions">
+            <a class="btn-link" href="/admin/businesses/{{id}}">编辑</a>
+            <a class="btn-link" href="/detail/{{slug}}.html" target="_blank" rel="noopener">预览</a>
+            <form method="post" action="/admin/businesses/{{id}}/delete" data-confirm="确定删除业务「{{name}}」？" style="display:inline">
+              <button class="btn-link btn-link--danger" type="submit">删除</button>
+            </form>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <div class="adm-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M6 21V8l6-4 6 4v13"/></svg>
+    <p>还没有业务板块</p>
+    <a class="btn-adm btn-adm--primary" href="/admin/businesses/new">新增业务</a>
+  </div>
+  {{/if}}
+</div>
+
+<div class="card">
+  <div class="card__head"><h2 class="card__title">说明</h2></div>
+  <div class="card__body">
+    <div class="adm-alert adm-alert--info" style="margin-bottom:0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4.5M12 16v.1"/></svg>
+      业务会自动同步到：首页「集团产业」横向卡片、集团业务列表页、导航下拉与详情页。英文标识（slug）决定详情页地址 <code>/detail/标识.html</code>，建议使用小写英文与短横线。
+    </div>
+  </div>
+</div>

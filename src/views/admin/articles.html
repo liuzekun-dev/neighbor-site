@@ -1,0 +1,91 @@
+<!-- 新闻管理 -->
+<div class="card">
+  <div class="card__head">
+    <div class="filters">
+      <a class="chip {{allChip}}" href="/admin/articles">全部</a>
+      {{#each cats}}
+      <a class="chip {{chipClass}}" href="/admin/articles?cat={{id}}">{{name}}</a>
+      {{/each}}
+    </div>
+
+    <form class="filters" method="get" action="/admin/articles">
+      {{#if catId}}<input type="hidden" name="cat" value="{{catId}}">{{/if}}
+      <select class="select" name="status" style="height:38px;width:auto" onchange="this.form.submit()">
+        <option value="" {{#if statusEmpty}}selected{{/if}}>全部状态</option>
+        <option value="published" {{#if statusPub}}selected{{/if}}>已发布</option>
+        <option value="draft" {{#if statusDraft}}selected{{/if}}>草稿</option>
+      </select>
+      <div class="searchbox">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input type="search" name="q" value="{{keyword}}" placeholder="搜索标题">
+      </div>
+    </form>
+  </div>
+
+  {{#if rows}}
+  <div class="table-wrap">
+    <table class="tbl">
+      <thead>
+        <tr>
+          <th class="cell-narrow">封面</th>
+          <th>标题</th>
+          <th class="cell-narrow">栏目</th>
+          <th class="cell-narrow">状态</th>
+          <th class="cell-narrow">浏览</th>
+          <th class="cell-narrow">发布时间</th>
+          <th class="cell-actions">操作</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each rows}}
+        <tr>
+          <td class="cell-narrow">
+            <img class="cover-thumb" src="{{coverOrDefault}}" alt="">
+          </td>
+          <td>
+            <div class="cell-title">{{title}}</div>
+            {{#if is_top}}<span class="badge badge--warn" style="margin-top:4px">置顶</span>{{/if}}
+          </td>
+          <td class="cell-narrow"><span class="badge badge--muted">{{category_name}}</span></td>
+          <td class="cell-narrow">
+            {{#if is_draft}}
+            <span class="badge badge--warn">草稿</span>
+            {{else}}
+            <span class="badge badge--ok">已发布</span>
+            {{/if}}
+          </td>
+          <td class="cell-narrow cell-muted">{{views}}</td>
+          <td class="cell-narrow cell-muted">{{published_at}}</td>
+          <td class="cell-actions">
+            <a class="btn-link" href="/admin/articles/{{id}}">编辑</a>
+            <a class="btn-link" href="/article/{{id}}.html" target="_blank" rel="noopener">预览</a>
+            <form method="post" action="/admin/articles/{{id}}/delete" data-confirm="确定删除《{{title}}》？" style="display:inline">
+              <button class="btn-link btn-link--danger" type="submit">删除</button>
+            </form>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="adm-pager">
+    <span>共 {{pager.total}} 篇 · 第 {{pager.page}} / {{pager.pages}} 页</span>
+    <div class="adm-pager__links">
+      {{#if pager.hasPrev}}<a href="{{pager.prevUrl}}">上一页</a>{{else}}<span class="pg is-disabled">上一页</span>{{/if}}
+      {{#each pager.links}}
+      {{#if gap}}<span class="pg is-disabled">…</span>
+      {{else}}{{#if current}}<span class="pg is-current">{{n}}</span>{{else}}<a href="{{url}}">{{n}}</a>{{/if}}{{/if}}
+      {{/each}}
+      {{#if pager.hasNext}}<a href="{{pager.nextUrl}}">下一页</a>{{else}}<span class="pg is-disabled">下一页</span>{{/if}}
+    </div>
+  </div>
+
+  {{else}}
+  <div class="adm-empty">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+    <p>暂无新闻内容</p>
+    <a class="btn-adm btn-adm--primary" href="/admin/articles/new">发布第一篇新闻</a>
+  </div>
+  {{/if}}
+</div>

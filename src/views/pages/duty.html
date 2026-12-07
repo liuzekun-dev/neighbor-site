@@ -1,0 +1,161 @@
+<!-- ==========================================================
+     社会责任
+     ========================================================== -->
+
+<section class="page-hero">
+  <img class="page-hero__bg" src="{{duty.meta.headerImage}}" alt="" aria-hidden="true">
+  <div class="container">
+    <div class="page-hero__inner">
+      <nav class="page-hero__crumb" aria-label="面包屑">
+        <a href="/">首页</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        <span class="current">社会责任</span>
+      </nav>
+      <div class="page-hero__line"></div>
+      <h1 class="page-hero__title">{{duty.meta.title}}</h1>
+      <p class="page-hero__desc">{{duty.meta.subtitle}}</p>
+    </div>
+  </div>
+</section>
+
+<nav class="anchors" aria-label="页内导航">
+  <div class="container">
+    <div class="anchors__inner">
+      <a href="#shzr">社会责任</a>
+      <a href="#gabf">关爱帮扶</a>
+      <a href="#cwcw">创文创卫</a>
+      <a href="#zxxc">振兴乡村</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ---------- 社会责任（总述） ---------- -->
+<section class="section duty-intro" id="shzr">
+  <div class="container">
+    <div class="duty-intro__grid">
+      <div class="duty-intro__body" data-reveal="left">
+        <div class="sec-head">
+          <div class="sec-head__kicker">RESPONSIBILITY</div>
+          <h2 class="sec-head__title">{{duty.intro.lead}}</h2>
+        </div>
+        <div class="prose">
+          {{#each duty.intro.paragraphs}}
+          <p>{{.}}</p>
+          {{/each}}
+        </div>
+        <div class="duty-badges">
+          <span><strong class="num">10+</strong>年持续帮扶</span>
+          <span><strong class="num">100+</strong>场社区公益活动</span>
+          <span><strong class="num">5000+</strong>人次受益</span>
+        </div>
+      </div>
+
+      <div class="duty-intro__visual" data-reveal="right">
+        <div class="duty-intro__card">
+          <img src="{{duty.intro.illustration}}" alt="公益投入示意" loading="lazy">
+          <div class="duty-intro__caption">
+            <span class="num">公益投入</span>
+            <p>把企业的成长，变成社区的温度。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 关爱帮扶 ---------- -->
+<section class="section section--paper duty-care" id="gabf">
+  <div class="container">
+    <div class="duty-head" data-reveal>
+      <span class="duty-head__no num">01</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">CARE</div>
+        <h2 class="sec-head__title">{{duty.care.title}}</h2>
+        <p class="sec-head__desc">{{duty.care.subtitle}}</p>
+      </div>
+    </div>
+    <p class="duty-lead" data-reveal>{{duty.care.lead}}</p>
+
+    <div class="care-grid">
+      {{#each duty.care.items}}
+      <figure class="care-card" data-reveal>
+        <div class="care-card__media">
+          <img src="{{image}}" alt="{{title}}" loading="lazy">
+          <span class="care-card__year num">{{year}}</span>
+        </div>
+        <figcaption class="care-card__title">{{title}}</figcaption>
+      </figure>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 创文创卫 ---------- -->
+<section class="section duty-civ" id="cwcw">
+  <div class="container">
+    <div class="duty-head" data-reveal>
+      <span class="duty-head__no num">02</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">CIVILIZATION</div>
+        <h2 class="sec-head__title">{{duty.civ.title}}</h2>
+        <p class="sec-head__desc">{{duty.civ.subtitle}}</p>
+      </div>
+    </div>
+
+    <div class="civ-grid">
+      <div class="civ-body" data-reveal="left">
+        <p class="duty-lead">{{duty.civ.lead}}</p>
+        <ul class="civ-points">
+          {{#each duty.civ.points}}
+          <li>
+            <span class="civ-points__dot"></span>
+            <span>{{.}}</span>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+
+      <div class="civ-gallery" data-reveal="right">
+        {{#each duty.civ.gallery}}
+        <button class="civ-gallery__item" data-lightbox-src="{{.}}" aria-label="查看大图">
+          <img src="{{.}}" alt="创文创卫现场" loading="lazy">
+        </button>
+        {{/each}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 振兴乡村 ---------- -->
+<section class="section section--ink duty-rural" id="zxxc">
+  <div class="container">
+    <div class="duty-head" data-reveal>
+      <span class="duty-head__no num">03</span>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker" style="color:#e8552f">RURAL REVITALIZATION</div>
+        <h2 class="sec-head__title">{{duty.rural.title}}</h2>
+        <p class="sec-head__desc">{{duty.rural.subtitle}}</p>
+      </div>
+    </div>
+
+    <p class="duty-lead duty-lead--ink" data-reveal>{{duty.rural.lead}}</p>
+
+    <div class="rural-steps">
+      {{#each duty.rural.points}}
+      <div class="rural-step" data-reveal>
+        <span class="rural-step__no num">{{no}}</span>
+        <h3 class="rural-step__title">{{title}}</h3>
+        <p class="rural-step__text">{{text}}</p>
+      </div>
+      {{/each}}
+    </div>
+
+    <div class="rural-gallery" data-reveal>
+      {{#each duty.rural.gallery}}
+      <figure class="rural-gallery__item">
+        <img src="{{.}}" alt="乡村振兴相关场景" loading="lazy">
+      </figure>
+      {{/each}}
+    </div>
+  </div>
+</section>

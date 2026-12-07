@@ -1,0 +1,307 @@
+/* ==========================================================
+   通用内容样式：正文、时间轴、卡片网格、灯箱、分页等
+   ========================================================== */
+
+/* ---------------- 正文排版 ---------------- */
+.prose {
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 2;
+}
+
+.prose p + p { margin-top: 18px; }
+
+.prose h2 {
+  font-size: 22px;
+  margin: 36px 0 16px;
+  padding-left: 16px;
+  position: relative;
+  letter-spacing: 0.02em;
+}
+
+.prose h2::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.22em;
+  bottom: 0.22em;
+  width: 3px;
+  background: var(--vermilion);
+  border-radius: 3px;
+}
+
+.prose h3 {
+  font-size: 18px;
+  margin: 28px 0 12px;
+}
+
+.prose ul {
+  margin: 16px 0;
+  padding-left: 0;
+}
+
+.prose ul li {
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 10px;
+}
+
+.prose ul li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 0.85em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vermilion);
+  opacity: 0.75;
+}
+
+.prose ol {
+  margin: 16px 0;
+  padding-left: 22px;
+  list-style: decimal;
+}
+
+.prose ol li { margin-bottom: 10px; }
+
+.prose blockquote {
+  margin: 28px 0;
+  padding: 20px 26px;
+  background: var(--paper-2);
+  border-left: 3px solid var(--vermilion);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  color: var(--ink-2);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.prose img {
+  border-radius: var(--radius);
+  margin: 24px 0;
+  width: 100%;
+}
+
+.prose figure { margin: 28px 0; }
+
+.prose figcaption {
+  font-size: 13px;
+  color: var(--ink-4);
+  text-align: center;
+  margin-top: -8px;
+  margin-bottom: 20px;
+}
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+  font-size: 14.5px;
+}
+
+.prose th, .prose td {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  text-align: left;
+}
+
+.prose th {
+  background: var(--paper-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.prose a {
+  color: var(--vermilion);
+  border-bottom: 1px solid rgba(200, 22, 29, 0.3);
+  transition: border-color 0.3s;
+}
+
+.prose a:hover { border-color: var(--vermilion); }
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 36px 0;
+}
+
+/* ---------------- 通用提示块 ---------------- */
+.notice {
+  display: flex;
+  gap: 12px;
+  padding: 16px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 20px 0;
+}
+
+.notice--info { background: #eef4fb; color: #1f4b7a; }
+.notice--warn { background: #fdf3e6; color: #8a5a12; }
+.notice--ok { background: #edf7ef; color: #1d6b36; }
+.notice--error { background: #fdecec; color: #9e0f16; }
+
+.notice svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
+
+/* ---------------- 灯箱 ---------------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.lightbox.is-open { opacity: 1; }
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(12, 12, 14, 0.86);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox__figure {
+  position: relative;
+  margin: 0;
+  max-width: min(92vw, 900px);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.94);
+  transition: transform 0.35s var(--ease);
+}
+
+.lightbox.is-open .lightbox__figure { transform: scale(1); }
+
+.lightbox__figure img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.lightbox__figure figcaption {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  transition: background 0.3s;
+  z-index: 2;
+}
+
+.lightbox__close:hover { background: rgba(255, 255, 255, 0.24); }
+
+/* ---------------- 分页 ---------------- */
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 56px;
+  flex-wrap: wrap;
+}
+
+.pager a,
+.pager span {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: var(--ink-2);
+  transition: all 0.3s var(--ease);
+  background: #fff;
+}
+
+.pager a:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  transform: translateY(-2px);
+}
+
+.pager span.is-current {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fff;
+  font-weight: 600;
+}
+
+.pager span.is-disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pager__ellipsis {
+  border: 0 !important;
+  background: none !important;
+  min-width: 24px !important;
+  color: var(--ink-4) !important;
+}
+
+/* ---------------- 空状态 ---------------- */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: var(--ink-4);
+}
+
+.empty-state svg {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 20px;
+  opacity: 0.35;
+}
+
+.empty-state p { font-size: 15px; }
+
+/* ---------------- 面包屑（浅色版） ---------------- */
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-4);
+  padding: 22px 0;
+  flex-wrap: wrap;
+}
+
+.crumbs a { transition: color 0.25s; }
+.crumbs a:hover { color: var(--vermilion); }
+.crumbs svg { width: 11px; height: 11px; opacity: 0.5; }
+.crumbs .current { color: var(--ink-2); }
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 768px) {
+  .prose { font-size: 15px; line-height: 1.95; }
+  .prose h2 { font-size: 19px; margin: 30px 0 14px; }
+  .prose blockquote { padding: 16px 18px; font-size: 15px; }
+
+  .pager { gap: 6px; margin-top: 40px; }
+  .pager a, .pager span { min-width: 40px; height: 40px; padding: 0 10px; font-size: 13px; }
+  .lightbox__close { top: 14px; right: 14px; width: 40px; height: 40px; }
+}

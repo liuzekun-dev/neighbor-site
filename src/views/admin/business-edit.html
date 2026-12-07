@@ -1,0 +1,100 @@
+<!-- 业务编辑 -->
+{{#if error}}
+<div class="adm-alert adm-alert--error">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>
+  {{error}}
+</div>
+{{/if}}
+
+<form method="post" enctype="multipart/form-data" action="{{formAction}}">
+  <div class="card">
+    <div class="card__head"><h2 class="card__title">基础信息</h2></div>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="b-name">业务名称 <span class="req">*</span></label>
+          <input class="input" type="text" id="b-name" name="name" value="{{b.name}}" required maxlength="40" placeholder="如：智慧农贸">
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="b-slug">英文标识（slug） <span class="req">*</span></label>
+          <input class="input" type="text" id="b-slug" name="slug" value="{{b.slug}}" required maxlength="40" pattern="[a-z0-9-]+" placeholder="如：smart-market">
+          <span class="form-hint">详情页地址：/detail/标识.html（仅小写字母、数字、短横线）</span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="b-summary">简介</label>
+          <textarea class="textarea" id="b-summary" name="summary" rows="3" maxlength="400" placeholder="用于首页卡片、列表页与详情页头部的简介">{{b.summary}}</textarea>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="b-tags">标签</label>
+          <input class="input" type="text" id="b-tags" name="tags" value="{{b.tags}}" maxlength="120" placeholder="用逗号分隔，如：六化建设,便民服务,智慧监管">
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label">封面图</label>
+          <div class="upload-field">
+            <div class="upload-preview" data-preview>
+              {{#if b.cover}}
+              <img src="{{b.cover}}" alt="">
+              {{else}}
+              无封面
+              {{/if}}
+            </div>
+            <div class="upload-field__body">
+              <input class="input" type="text" name="cover" value="{{b.cover}}" placeholder="/assets/svg/biz-smart-market.svg">
+              <input type="file" name="cover_file" accept="image/*" data-upload="[data-preview]">
+              <span class="form-hint">建议尺寸 1600×1000，横版。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h2 class="card__title">详情正文</h2></div>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="form-field form-field--full">
+          <label class="form-label" for="b-content">正文 HTML</label>
+          <textarea class="textarea textarea--code" id="b-content" name="content" rows="16" placeholder="&lt;h2&gt;小标题&lt;/h2&gt;&#10;&lt;p&gt;段落&lt;/p&gt;">{{b.content}}</textarea>
+          <span class="form-hint">支持 h2/h3/p/ul/li/blockquote/img 等标签，脚本会自动过滤。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head"><h2 class="card__title">发布设置</h2></div>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="form-field">
+          <label class="form-label" for="b-sort">排序</label>
+          <input class="input" type="number" id="b-sort" name="sort" value="{{b.sort}}">
+          <span class="form-hint">数字越小越靠前</span>
+        </div>
+        <div class="form-field">
+          <label class="form-label">状态</label>
+          <label style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--adm-text-2);cursor:pointer;height:42px">
+            <input type="checkbox" name="enabled" value="1" {{#if b.enabled}}checked{{/if}} style="width:16px;height:16px;accent-color:var(--adm-primary)">
+            在前台展示
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-adm btn-adm--primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          {{#if isNew}}创建业务{{else}}保存修改{{/if}}
+        </button>
+        <a class="btn-adm" href="/admin/businesses">取消</a>
+        <span class="spacer"></span>
+        {{#if isNew}}
+        {{else}}
+        <a class="btn-adm" href="/detail/{{b.slug}}.html" target="_blank" rel="noopener">前台预览</a>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</form>

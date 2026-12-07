@@ -1,0 +1,357 @@
+<!-- ==========================================================
+     首页
+     ========================================================== -->
+
+<!-- ---------- Hero 轮播 ---------- -->
+<section class="hero" data-hero>
+  <div class="hero__slides">
+    {{#each banners}}
+    <div class="hero__slide {{#if isFirst}}is-active{{/if}}" data-slide>
+      <div class="hero__bg" style="background-image:url('{{image}}')"></div>
+      <div class="hero__veil"></div>
+      <div class="hero__inner">
+        <div class="container">
+          <div class="hero__content">
+            <div class="hero__kicker">
+              <span class="hero__kicker-num">0{{index}}</span>
+              <span class="hero__kicker-line"></span>
+              <span>{{subtitle}}</span>
+            </div>
+            <h1 class="hero__title">{{title}}</h1>
+            <p class="hero__desc">{{settings.site_sub_kicker}}</p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="{{link}}">
+                {{link_text}}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+              </a>
+              <a class="btn btn--ghost" href="/about.html">了解我们</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <!-- 侧边索引 -->
+  <div class="hero__rail">
+    <div class="hero__rail-label">SCROLL</div>
+    <div class="hero__rail-dots" data-hero-dots></div>
+  </div>
+
+  <!-- 底部数据带 -->
+  <div class="hero__stats">
+    <div class="container">
+      <div class="hero__stats-inner">
+        <div class="hero__stat">
+          <span class="hero__stat-num num" data-count="{{settings.stat_provinces}}">0</span>
+          <span class="hero__stat-unit">省</span>
+          <span class="hero__stat-label">覆盖省份</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num num" data-count="{{settings.stat_cities}}">0</span>
+          <span class="hero__stat-unit">座</span>
+          <span class="hero__stat-label">布局城市</span>
+        </div>
+        <div class="hero__stat">
+          <span class="hero__stat-num num" data-count="{{settings.stat_stores}}">0</span>
+          <span class="hero__stat-unit">家</span>
+          <span class="hero__stat-label">在营门店</span>
+        </div>
+        <div class="hero__stat hero__stat--wide">
+          <span class="hero__stat-slogan">{{settings.site_slogan}}</span>
+          <a class="link-arrow" href="/contact.html#messages">项目招商
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 关于我们 ---------- -->
+<section class="section home-about" id="homeAbout">
+  <div class="container">
+    <div class="home-about__grid">
+      <div class="home-about__media" data-reveal="left">
+        <div class="home-about__img-wrap">
+          <img src="/assets/svg/biz-neighbor-center.svg" alt="好邻里生活中心实景示意" class="home-about__img" loading="lazy">
+        </div>
+        <div class="home-about__badge">
+          <span class="home-about__badge-num num">20</span>
+          <span class="home-about__badge-unit">年</span>
+          <span class="home-about__badge-text">深耕社区民生</span>
+        </div>
+        <div class="home-about__deco"></div>
+      </div>
+
+      <div class="home-about__body" data-reveal="right">
+        <div class="sec-head">
+          <div class="sec-head__kicker">ABOUT US</div>
+          <h2 class="sec-head__title">一家致力于<br><em>社区生活配套服务</em>的商业集团</h2>
+          <p class="sec-head__desc">围绕居民"一日三餐"与"衣食住行"，我们以智慧农贸、邻里中心、团膳餐饮、特色街区四大板块，构建从田间地头到百姓餐桌的全链路服务体系。</p>
+        </div>
+
+        <div class="home-about__points">
+          <div class="home-about__point">
+            <span class="home-about__point-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+            </span>
+            <div>
+              <h3 class="home-about__point-title">食品安全可控</h3>
+              <p class="home-about__point-text">全链条溯源体系，每份食材都可查可追。</p>
+            </div>
+          </div>
+          <div class="home-about__point">
+            <span class="home-about__point-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.6V20h13V9.6"/><path d="M10 20v-5h4v5"/></svg>
+            </span>
+            <div>
+              <h3 class="home-about__point-title">社区生活枢纽</h3>
+              <p class="home-about__point-text">步行 15 分钟，解决日常生活的全部场景。</p>
+            </div>
+          </div>
+          <div class="home-about__point">
+            <span class="home-about__point-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5.5-13 15-13 0 9-5 14-13 14"/><path d="M5 19c1-5 4-8 8-9.5"/></svg>
+            </span>
+            <div>
+              <h3 class="home-about__point-title">助农增收</h3>
+              <p class="home-about__point-text">订单包销基地农产品，带动农户稳定增收。</p>
+            </div>
+          </div>
+          <div class="home-about__point">
+            <span class="home-about__point-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3"/><path d="M3.8 20v-1.6A4.5 4.5 0 0 1 8.3 14h2.4a4.5 4.5 0 0 1 4.5 4.4V20"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/></svg>
+            </span>
+            <div>
+              <h3 class="home-about__point-title">稳就业促创业</h3>
+              <p class="home-about__point-text">为员工搭建创业平台，为社区创造就业岗位。</p>
+            </div>
+          </div>
+        </div>
+
+        <a class="link-arrow home-about__more" href="/about.html">查看集团介绍
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 集团业务 ---------- -->
+<section class="section section--ink home-biz" id="homeBiz">
+  <div class="container-wide">
+    <div class="home-biz__head">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker" style="color:#e8552f">GROUP BUSINESS</div>
+        <h2 class="sec-head__title">集团产业</h2>
+        <p class="sec-head__desc">一站式社区邻里生活服务中心的四块拼图</p>
+      </div>
+      <div class="home-biz__ctrl">
+        <button class="biz-nav-btn" data-biz-prev aria-label="上一个">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5L5 12l6.5 6.5"/></svg>
+        </button>
+        <button class="biz-nav-btn" data-biz-next aria-label="下一个">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-biz__track" data-biz-track>
+    <div class="home-biz__rail">
+      {{#each businesses}}
+      <a class="biz-card" href="/detail/{{slug}}.html">
+        <div class="biz-card__media">
+          <img src="{{cover}}" alt="{{name}}" loading="lazy">
+          <div class="biz-card__veil"></div>
+          <span class="biz-card__no num">{{no}}</span>
+        </div>
+        <div class="biz-card__body">
+          <h3 class="biz-card__title">{{name}}</h3>
+          <p class="biz-card__text">{{summary}}</p>
+          <div class="biz-card__tags">
+            {{#each tagList}}
+            <span class="biz-card__tag">{{.}}</span>
+            {{/each}}
+          </div>
+          <span class="biz-card__more">
+            查看详情
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+          </span>
+        </div>
+      </a>
+      {{/each}}
+      <div class="biz-card biz-card--cta">
+        <div class="biz-card--cta__inner">
+          <span class="biz-card--cta__deco">+</span>
+          <h3>还想了解<br>更多业务？</h3>
+          <p>欢迎与我们沟通合作可能</p>
+          <a class="btn btn--primary btn--sm" href="/contact.html#messages">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="home-biz__progress"><span data-biz-progress></span></div>
+</section>
+
+<!-- ---------- 六化建设（大数字） ---------- -->
+<section class="section home-six">
+  <div class="container">
+    <div class="sec-head sec-head--center" data-reveal>
+      <div class="sec-head__kicker">OUR METHOD</div>
+      <h2 class="sec-head__title">六化建设，一套可复制的标准</h2>
+      <p class="sec-head__desc">从 1.0 到 4.0，"六化"让每一家门店的品质、形象与服务保持同一水准。</p>
+    </div>
+
+    <div class="home-six__grid">
+      <a class="six-item" href="/mode.html#lhjs" data-reveal>
+        <span class="six-item__no num">01</span>
+        <span class="six-item__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="2"/><path d="M9 21h6M12 16v5M8 7h3M8 10.5h6"/></svg>
+        </span>
+        <h3 class="six-item__title">智慧化</h3>
+        <p class="six-item__text">智能支付 · 信息管理 · 监控溯源</p>
+      </a>
+      <a class="six-item" href="/mode.html#lhjs" data-reveal>
+        <span class="six-item__no num">02</span>
+        <span class="six-item__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+        </span>
+        <h3 class="six-item__title">便利化</h3>
+        <p class="six-item__text">磨刀配钥匙 · 小修小补 · 便民设施</p>
+      </a>
+      <a class="six-item" href="/mode.html#lhjs" data-reveal>
+        <span class="six-item__no num">03</span>
+        <span class="six-item__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v10H4z"/><path d="M9 19h6M12 15v4"/><path d="M8 10.5h2M14 8.5h2"/></svg>
+        </span>
+        <h3 class="six-item__title">特色化</h3>
+        <p class="six-item__text">在地文化 · 共享舞台 · 场景营造</p>
+      </a>
+      <a class="six-item" href="/mode.html#lhjs" data-reveal>
+        <span class="six-item__no num">04</span>
+        <span class="six-item__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>
+        </span>
+        <h3 class="six-item__title">规范化</h3>
+        <p class="six-item__text">亮证经营 · 明码标价 · 每日检测</p>
+      </a>
+      <a class="six-item" href="/mode.html#lhjs" data-reveal>
+        <span class="six-item__no num">05</span>
+        <span class="six-item__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="8" r="3"/><path d="M3.8 20v-1.6A4.5 4.5 0 0 1 8.3 14h2.4a4.5 4.5 0 0 1 4.5 4.4V20"/><path d="M16 5.2a3 3 0 0 1 0 5.6"/></svg>
+        </span>
+        <h3 class="six-item__title">人性化</h3>
+        <p class="six-item__text">爱心服务台 · 母婴室 · 无障碍</p>
+      </a>
+      <a class="six-item" href="/mode.html#lhjs" data-reveal>
+        <span class="six-item__no num">06</span>
+        <span class="six-item__icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5.5-13 15-13 0 9-5 14-13 14"/><path d="M5 19c1-5 4-8 8-9.5"/></svg>
+        </span>
+        <h3 class="six-item__title">绿色化</h3>
+        <p class="six-item__text">绿色无公害 · 低碳 · 再生供应链</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 全国项目案例 ---------- -->
+<section class="section section--paper home-projects">
+  <div class="container">
+    <div class="home-projects__head">
+      <div class="sec-head" style="margin-bottom:0" data-reveal>
+        <div class="sec-head__kicker">PROJECTS</div>
+        <h2 class="sec-head__title">一个好邻里，就是一个社区中心</h2>
+        <p class="sec-head__desc">从城市核心区到新建社区，我们把同样的标准带到更多地方。</p>
+      </div>
+      <div class="home-projects__ctrl">
+        <button class="biz-nav-btn" data-proj-prev aria-label="上一个">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H6M11.5 5.5L5 12l6.5 6.5"/></svg>
+        </button>
+        <button class="biz-nav-btn" data-proj-next aria-label="下一个">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-projects__track" data-proj-track>
+    <div class="home-projects__rail">
+      {{#each projects}}
+      <figure class="project-card">
+        <div class="project-card__media">
+          <img src="{{image}}" alt="{{title}}" loading="lazy">
+          <div class="project-card__veil"></div>
+        </div>
+        <figcaption class="project-card__cap">
+          <span class="project-card__city">{{city}}</span>
+          <span class="project-card__title">{{title}}</span>
+        </figcaption>
+      </figure>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 新闻资讯 ---------- -->
+<section class="section home-news">
+  <div class="container">
+    <div class="home-news__head" data-reveal>
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="sec-head__kicker">NEWS</div>
+        <h2 class="sec-head__title">新闻资讯</h2>
+        <p class="sec-head__desc">与您分享好邻里的最新动态</p>
+      </div>
+      <a class="link-arrow" href="/news.html">查看全部资讯
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+      </a>
+    </div>
+
+    <div class="home-news__grid">
+      {{#each news}}
+      <article class="news-card" data-reveal>
+        <a class="news-card__link" href="/article/{{id}}.html">
+          <div class="news-card__media">
+            <img src="{{cover}}" alt="{{title}}" loading="lazy">
+            <span class="news-card__cat">{{category_name}}</span>
+          </div>
+          <div class="news-card__body">
+            <time class="news-card__date num" datetime="{{dateFull}}">{{dateFull}}</time>
+            <h3 class="news-card__title">{{title}}</h3>
+            <p class="news-card__text">{{summary}}</p>
+            <span class="news-card__more">
+              阅读全文
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+            </span>
+          </div>
+        </a>
+      </article>
+      {{else}}
+      <p class="empty-hint">暂无新闻，请在后台发布。</p>
+      {{/each}}
+    </div>
+  </div>
+</section>
+
+<!-- ---------- 招商 CTA ---------- -->
+<section class="home-cta">
+  <div class="home-cta__bg"></div>
+  <div class="container">
+    <div class="home-cta__inner" data-reveal>
+      <div class="home-cta__text">
+        <div class="sec-head__kicker" style="color:#ffb3a0">COOPERATION</div>
+        <h2 class="home-cta__title">绿色梦想，共筑辉煌</h2>
+        <p class="home-cta__desc">联盟众多优质品牌，共享品牌强势效应。项目招商与商铺招商通道现已开放。</p>
+      </div>
+      <div class="home-cta__actions">
+        <a class="btn btn--primary" href="/contact.html#xmzs">了解招商政策
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12.5 5.5L19 12l-6.5 6.5"/></svg>
+        </a>
+        <a class="btn btn--ghost" href="/contact.html#messages">在线留言</a>
+      </div>
+    </div>
+  </div>
+</section>

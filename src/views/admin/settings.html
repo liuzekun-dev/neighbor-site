@@ -1,0 +1,41 @@
+<!-- 站点设置 -->
+<form id="settingsForm" method="post" action="/admin/settings">
+  {{#each groups}}
+  <div class="card">
+    <div class="card__head">
+      <h2 class="card__title">{{title}}</h2>
+    </div>
+    <div class="card__body">
+      {{#each fields}}
+      <div class="setting-row">
+        <div class="setting-row__label">
+          {{label}}
+          {{#if hint}}<small>{{hint}}</small>{{/if}}
+        </div>
+        <div>
+          <input
+            class="input"
+            type="{{inputType}}"
+            name="{{key}}"
+            value="{{value}}"
+            maxlength="500"
+            placeholder="{{placeholder}}">
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+  {{/each}}
+
+  <div class="card">
+    <div class="card__body">
+      <div class="form-actions" style="border-top:0;padding-top:0;margin-top:0">
+        <button class="btn-adm btn-adm--primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          保存全部设置
+        </button>
+        <span class="form-hint">修改后立即生效，可刷新前台页面查看。</span>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,68 @@
+<!-- 轮播编辑 -->
+<form method="post" enctype="multipart/form-data" action="{{formAction}}">
+  <div class="card">
+    <div class="card__head"><h2 class="card__title">轮播内容</h2></div>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="form-field form-field--full">
+          <label class="form-label" for="bn-title">主标题 <span class="req">*</span></label>
+          <input class="input" type="text" id="bn-title" name="title" value="{{b.title}}" required maxlength="40" placeholder="如：一站式社区邻里生活服务中心">
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="bn-sub">副标题（英文小字）</label>
+          <input class="input" type="text" id="bn-sub" name="subtitle" value="{{b.subtitle}}" maxlength="60" placeholder="如：COMMUNITY LIVING SERVICE CENTER">
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label">背景图</label>
+          <div class="upload-field">
+            <div class="upload-preview" data-preview>
+              {{#if b.image}}
+              <img src="{{b.image}}" alt="">
+              {{else}}
+              无图片
+              {{/if}}
+            </div>
+            <div class="upload-field__body">
+              <input class="input" type="text" name="image" value="{{b.image}}" placeholder="/assets/svg/banner-01.svg">
+              <input type="file" name="image_file" accept="image/*" data-upload="[data-preview]">
+              <span class="form-hint">建议 1920×1000 以上；支持 jpg / png / webp / svg，单张不超过 4MB。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="bn-link">按钮跳转地址</label>
+          <input class="input" type="text" id="bn-link" name="link" value="{{b.link}}" maxlength="200" placeholder="/contact.html">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="bn-link-text">按钮文字</label>
+          <input class="input" type="text" id="bn-link-text" name="link_text" value="{{b.link_text}}" maxlength="12" placeholder="立即咨询">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="bn-sort">排序</label>
+          <input class="input" type="number" id="bn-sort" name="sort" value="{{b.sort}}">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">状态</label>
+          <label style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--adm-text-2);cursor:pointer;height:42px">
+            <input type="checkbox" name="enabled" value="1" {{#if b.enabled}}checked{{/if}} style="width:16px;height:16px;accent-color:var(--adm-primary)">
+            在首页显示
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-adm btn-adm--primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          {{#if isNew}}创建{{else}}保存修改{{/if}}
+        </button>
+        <a class="btn-adm" href="/admin/banners">取消</a>
+      </div>
+    </div>
+  </div>
+</form>

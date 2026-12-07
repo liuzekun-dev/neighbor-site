@@ -1,0 +1,112 @@
+<!-- 新闻编辑 -->
+{{#if error}}
+<div class="adm-alert adm-alert--error">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5M12 16.2v.1"/></svg>
+  {{error}}
+</div>
+{{/if}}
+
+<form method="post" enctype="multipart/form-data" action="{{formAction}}">
+  <div class="card">
+    <div class="card__head">
+      <h2 class="card__title">{{#if isNew}}新闻内容{{else}}新闻内容{{/if}}</h2>
+      <span class="badge badge--muted">支持基础 HTML 标签</span>
+    </div>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="form-field form-field--full">
+          <label class="form-label" for="a-title">标题 <span class="req">*</span></label>
+          <input class="input" type="text" id="a-title" name="title" value="{{a.title}}" required maxlength="120" placeholder="请输入新闻标题">
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="a-cat">所属栏目</label>
+          <select class="select" id="a-cat" name="category_id">
+            {{#each cats}}
+            <option value="{{id}}" {{selectedAttr}}>{{name}}</option>
+            {{/each}}
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="a-source">来源</label>
+          <input class="input" type="text" id="a-source" name="source" value="{{a.source}}" maxlength="40" placeholder="如：好邻里">
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="a-summary">摘要</label>
+          <textarea class="textarea" id="a-summary" name="summary" rows="3" maxlength="300" placeholder="列表页与分享卡片显示的简介，留空则自动截取正文前 110 字">{{a.summary}}</textarea>
+          <span class="form-hint">建议 60-120 字，用于列表页摘要与 SEO 描述。</span>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label" for="a-content">正文</label>
+          <textarea class="textarea textarea--code" id="a-content" name="content" rows="18" placeholder="支持 HTML，例如：&#10;<p>段落文字</p>&#10;<h2>小标题</h2>&#10;<ul><li>列表项</li></ul>&#10;<img src=&quot;/uploads/xxx.jpg&quot; alt=&quot;说明&quot;>">{{a.content}}</textarea>
+          <span class="form-hint">为避免 XSS，script / iframe / 事件属性会被自动过滤；图片请先上传到「首页轮播」或不带标签的 img 地址。</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card__head">
+      <h2 class="card__title">封面与发布设置</h2>
+    </div>
+    <div class="card__body">
+      <div class="form-grid">
+        <div class="form-field form-field--full">
+          <label class="form-label">封面图</label>
+          <div class="upload-field">
+            <div class="upload-preview" data-preview>
+              {{#if a.cover}}
+              <img src="{{a.cover}}" alt="">
+              {{else}}
+              无封面
+              {{/if}}
+            </div>
+            <div class="upload-field__body">
+              <input class="input" type="text" name="cover" value="{{a.cover}}" placeholder="/uploads/xxx.jpg 或 /assets/svg/xxx.svg">
+              <input type="file" name="cover_file" accept="image/*" data-upload="[data-preview]">
+              <span class="form-hint">上传新图会覆盖上方地址；未上传则使用填写的地址。留空则自动使用默认配图。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="a-pub">发布时间</label>
+          <input class="input" type="text" id="a-pub" name="published_at" value="{{a.published_at}}" placeholder="YYYY-MM-DD HH:MM:SS">
+          <span class="form-hint">格式：2025-05-20 09:30:00</span>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label" for="a-status">状态</label>
+          <select class="select" id="a-status" name="status">
+            <option value="published" {{#if a.isPublished}}selected{{/if}}>立即发布</option>
+            <option value="draft" {{#if a.isDraft}}selected{{/if}}>保存为草稿</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field--full">
+          <label class="form-label">其他</label>
+          <label style="display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--adm-text-2);cursor:pointer">
+            <input type="checkbox" name="is_top" value="1" {{#if a.is_top}}checked{{/if}} style="width:16px;height:16px;accent-color:var(--adm-primary)">
+            置顶显示（列表中优先排序）
+          </label>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-adm btn-adm--primary" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          {{#if isNew}}发布新闻{{else}}保存修改{{/if}}
+        </button>
+        <a class="btn-adm" href="/admin/articles">取消</a>
+        <span class="spacer"></span>
+        {{#if isNew}}
+        {{else}}
+        <a class="btn-adm" href="/article/{{a.id}}.html" target="_blank" rel="noopener">前台预览</a>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+</form>
