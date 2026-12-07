@@ -19,3 +19,13 @@
 
 # Shell 脚本保持 LF
 *.sh    text eol=lf
+
+# ==========================================================
+#  GitHub 语言识别
+#  linguist 按代码体积统计主语言。本项目是 Node.js 服务端项目，
+#  把 CSS / 模板标记为 vendored，让仓库正确显示为 JavaScript。
+# ==========================================================
+public/css/*.css        linguist-vendored
+public/assets/**        linguist-documentation
+src/views/**/*.html     linguist-documentation
+
